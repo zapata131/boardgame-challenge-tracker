@@ -46,6 +46,7 @@ joining step for the 10x10 board.
 * [Troubleshoot common problems](#troubleshoot-common-problems)
 * [Customize the design](#customize-the-design)
 * [Design reference](#design-reference)
+* [Contribute](#contribute)
 
 ## Files
 
@@ -389,6 +390,7 @@ The project folder has the following structure:
 ```none
 boardgame-challenge-tracker/
 ├── README.md            Project guide
+├── CONTRIBUTING.md      Branching and merge workflow
 ├── tracker.scad         Editable OpenSCAD source
 ├── tracker.json         10x10 and 5x5 presets
 ├── build.sh             Script that rebuilds all STL files and previews
@@ -399,3 +401,9 @@ boardgame-challenge-tracker/
 └── renders/             Preview images
     └── pieces/          One image for each part
 ```
+
+## Contribute
+
+Every change goes through a branch and a pull request before it reaches `main`. For
+branch names, build steps, and the merge checklist, see the
+[contributing guide](CONTRIBUTING.md).
