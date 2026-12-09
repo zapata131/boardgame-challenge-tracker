@@ -1,5 +1,14 @@
 # Board Game Challenge Tracker
 
+[![OpenSCAD](https://img.shields.io/badge/OpenSCAD-parametric-F9D72C?logo=openscad&logoColor=black)](tracker.scad)
+[![Printer](https://img.shields.io/badge/printer-Prusa%20MK4S-FA6831)](#slicer-settings)
+[![Material](https://img.shields.io/badge/material-PLA-4CAF50)](#slicer-settings)
+[![Supports](https://img.shields.io/badge/supports-none-brightgreen)](#slicer-settings)
+[![Versions](https://img.shields.io/badge/versions-10x10%20%7C%205x5-blueviolet)](#board-game-challenge-tracker)
+[![STL files](https://img.shields.io/badge/STL-ready%20to%20print-informational)](stl)
+[![Magnets](https://img.shields.io/badge/magnets-6%20%C3%97%202%20mm-lightgrey)](#shopping-list)
+[![Last commit](https://img.shields.io/github/last-commit/zapata131/boardgame-challenge-tracker)](https://github.com/zapata131/boardgame-challenge-tracker/commits/main)
+
 A display board for a board game challenge. Write the game names on small whiteboard
 strips set into the board, and track each play with a magnetic meeple. There are two
 versions, both sized for a **Prusa MK4S** (250 × 210 mm bed):
