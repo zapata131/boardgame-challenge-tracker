@@ -1,0 +1,17 @@
+{
+    "fileFormatVersion": "1",
+    "parameterSets": {
+        "10x10": {
+            "rows": "10",
+            "cols": "10",
+            "stand_len": "180",
+            "split_after_col": "4"
+        },
+        "5x5": {
+            "rows": "5",
+            "cols": "5",
+            "stand_len": "140",
+            "split_after_col": "2"
+        }
+    }
+}
