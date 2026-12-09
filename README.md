@@ -1,362 +1,401 @@
-# Board Game Challenge Tracker
+# Board game challenge tracker
 
 [![OpenSCAD](https://img.shields.io/badge/OpenSCAD-parametric-F9D72C?logo=openscad&logoColor=black)](tracker.scad)
-[![Printer](https://img.shields.io/badge/printer-Prusa%20MK4S-FA6831)](#slicer-settings)
-[![Material](https://img.shields.io/badge/material-PLA-4CAF50)](#slicer-settings)
-[![Supports](https://img.shields.io/badge/supports-none-brightgreen)](#slicer-settings)
+[![Printer](https://img.shields.io/badge/printer-Prusa%20MK4S-FA6831)](#configure-the-slicer)
+[![Material](https://img.shields.io/badge/material-PLA-4CAF50)](#configure-the-slicer)
+[![Supports](https://img.shields.io/badge/supports-none-brightgreen)](#configure-the-slicer)
 [![Versions](https://img.shields.io/badge/versions-10x10%20%7C%205x5-blueviolet)](#board-game-challenge-tracker)
 [![STL files](https://img.shields.io/badge/STL-ready%20to%20print-informational)](stl)
-[![Magnets](https://img.shields.io/badge/magnets-6%20%C3%97%202%20mm-lightgrey)](#shopping-list)
+[![Magnets](https://img.shields.io/badge/magnets-6%20%C3%97%202%20mm-lightgrey)](#get-the-supplies)
 [![Last commit](https://img.shields.io/github/last-commit/zapata131/boardgame-challenge-tracker)](https://github.com/zapata131/boardgame-challenge-tracker/commits/main)
 
-A display board for a board game challenge. Write the game names on small whiteboard
-strips set into the board, and track each play with a magnetic meeple. There are two
-versions, both sized for a **Prusa MK4S** (250 × 210 mm bed):
+This project is a 3D-printable display board for a board game challenge. You write the
+game names on small whiteboard strips that sit in recesses on the board. You track each
+play with a magnetic *meeple*, the small person-shaped piece used in many board games.
 
-| | **10x10** | **5x5** |
+The project has two versions, both sized for a Prusa MK4S printer (250 × 210 mm bed).
+The following table compares them:
+
+| | 10x10 | 5x5 |
 | --- | --- | --- |
 | Challenge | 10 games, 10 plays each | 5 games, 5 plays each |
 | Board size | 306 × 238 × 7 mm | 196 × 133 × 7 mm |
-| Board pieces | 2 halves, glued together | 1 piece, no joining |
-| Meeples | 100 (10 colours × 10) | 25 (5 colours × 5) |
+| Board pieces | 2 halves, glued together | 1 piece |
+| Meeples | 100 (10 colors × 10) | 25 (5 colors × 5) |
 | Magnets | 200 | 50 |
-| Approx. PLA, board and stand | 265–325 g | 120–155 g |
+| Approximate PLA for the board and stand | 265-325 g | 120-155 g |
 
 <table>
 <tr>
-<td><img src="renders/preview.png" width="420"><br><b>10x10</b></td>
-<td><img src="renders/preview_5x5.png" width="420"><br><b>5x5</b></td>
+<td><img src="renders/preview.png" width="420" alt="The 10x10 board on its stand, with 10 name strips and colored meeples in the first columns."><br><b>10x10</b></td>
+<td><img src="renders/preview_5x5.png" width="420" alt="The 5x5 board on its stand, with five name strips and colored meeples in most pockets."><br><b>5x5</b></td>
 </tr>
 </table>
 
 Both versions use the same meeples, magnets, pocket size, label size, slicer settings,
-and assembly steps. The only differences are the board, the stand length, and that the
-10x10 board has to be joined.
+and assembly steps. They differ only in the board, the stand length, and the extra
+joining step for the 10x10 board.
 
 ## Contents
 
-- [Files](#files)
-- [Shopping list](#shopping-list)
-- [Print order](#print-order)
-- [Slicer settings](#slicer-settings)
-- [Assembly](#assembly)
-- [Troubleshooting](#troubleshooting)
-- [Customizing the design](#customizing-the-design)
-- [Design reference](#design-reference)
+* [Files](#files)
+* [Get the supplies](#get-the-supplies)
+* [Print the parts](#print-the-parts)
+* [Configure the slicer](#configure-the-slicer)
+* [Assemble the board](#assemble-the-board)
+* [Troubleshoot common problems](#troubleshoot-common-problems)
+* [Customize the design](#customize-the-design)
+* [Design reference](#design-reference)
 
 ## Files
 
-### Shared by both versions: `stl/common/`
+The ready-to-print STL files are in the `stl` folder, grouped by version. The filament
+weights in the following tables are estimates from the model volume. PrusaSlicer shows
+the exact weight and print time after you slice a part.
 
-| File | Part | Size (mm) | Approx. PLA |
+### Shared parts
+
+Both versions use the parts in the `stl/common` folder:
+
+| File | Part | Size (mm) | Approximate PLA |
 | --- | --- | --- | --- |
-| `test_coupon.stl` | Test piece: 2 pockets and part of a label recess | 72 × 26 × 7 | 10 g |
-| `meeple.stl` | Single meeple, for spares or testing | 16 × 16 × 6 | about 1 g |
+| `test_coupon.stl` | Test piece with two pockets and part of a label recess | 72 × 26 × 7 | 10 g |
+| `meeple.stl` | Single meeple, for spares or testing | 16 × 16 × 6 | 1 g |
 
-### 10x10 version: `stl/10x10/`
+### 10x10 version
 
-| File | Part | Size (mm) | Qty | Approx. PLA |
+The `stl/10x10` folder contains the following parts:
+
+| File | Part | Size (mm) | Quantity | Approximate PLA |
 | --- | --- | --- | --- | --- |
-| `board_left.stl` | Name labels and columns 1–4 | 238 × 172 × 7 | 1 | 110–130 g |
-| `board_right.stl` | Columns 5–10 | 238 × 142 × 7 | 1 | 95–115 g |
-| `stand.stl` | Cradle, leans the board back 12° | 180 × 58 × 36 | 1 | 60–80 g |
-| `meeple_plate_x10.stl` | 10 meeples | 96 × 36 × 6 | 10, one per colour | about 10 g each |
+| `board_left.stl` | Name labels and columns 1 to 4 | 238 × 172 × 7 | 1 | 110-130 g |
+| `board_right.stl` | Columns 5 to 10 | 238 × 142 × 7 | 1 | 95-115 g |
+| `stand.stl` | Stand that holds the board at a 12° lean | 180 × 58 × 36 | 1 | 60-80 g |
+| `meeple_plate_x10.stl` | 10 meeples | 96 × 36 × 6 | 10, one per color | 10 g each |
 
-### 5x5 version: `stl/5x5/`
+### 5x5 version
 
-| File | Part | Size (mm) | Qty | Approx. PLA |
+The `stl/5x5` folder contains the following parts:
+
+| File | Part | Size (mm) | Quantity | Approximate PLA |
 | --- | --- | --- | --- | --- |
-| `board.stl` | Whole board: 5 name labels and a 5 × 5 grid | 196 × 133 × 7 | 1 | 70–90 g |
-| `stand.stl` | Cradle, leans the board back 12° | 140 × 58 × 36 | 1 | 50–65 g |
-| `meeple_plate_x5.stl` | 5 meeples | 96 × 16 × 6 | 5, one per colour | about 5 g each |
+| `board.stl` | Whole board with five name labels and a 5 × 5 grid | 196 × 133 × 7 | 1 | 70-90 g |
+| `stand.stl` | Stand that holds the board at a 12° lean | 140 × 58 × 36 | 1 | 50-65 g |
+| `meeple_plate_x5.stl` | 5 meeples | 96 × 16 × 6 | 5, one per color | 5 g each |
 
-> [!NOTE]
-> These filament weights are estimates from the model volume. PrusaSlicer gives exact
-> weight and print time once you slice.
+The following images show each part:
 
 <table>
 <tr>
-<td><img src="renders/pieces/board_left.png" width="260"><br><code>10x10/board_left</code></td>
-<td><img src="renders/pieces/board_right.png" width="260"><br><code>10x10/board_right</code></td>
-<td><img src="renders/pieces/board_5x5.png" width="260"><br><code>5x5/board</code></td>
+<td><img src="renders/pieces/board_left.png" width="260" alt="Left half of the 10x10 board, with 10 label recesses, four columns of meeple pockets, and two puzzle knobs on the right edge."><br><code>10x10/board_left</code></td>
+<td><img src="renders/pieces/board_right.png" width="260" alt="Right half of the 10x10 board, with six columns of meeple pockets and two knob sockets on the left edge."><br><code>10x10/board_right</code></td>
+<td><img src="renders/pieces/board_5x5.png" width="260" alt="The one-piece 5x5 board, with five label recesses and a five-by-five grid of meeple pockets."><br><code>5x5/board</code></td>
 </tr>
 <tr>
-<td><img src="renders/pieces/meeple.png" width="260"><br><code>meeple</code> (top)</td>
-<td><img src="renders/pieces/meeple_back.png" width="260"><br><code>meeple</code> (magnet side)</td>
-<td><img src="renders/pieces/stand.png" width="260"><br><code>stand</code></td>
+<td><img src="renders/pieces/meeple.png" width="260" alt="Top of a meeple, showing the stepped rounded edge."><br><code>meeple</code> (top)</td>
+<td><img src="renders/pieces/meeple_back.png" width="260" alt="Bottom of a meeple, showing the round magnet hole."><br><code>meeple</code> (magnet side)</td>
+<td><img src="renders/pieces/stand.png" width="260" alt="The stand: a long base with a front lip, an angled slot, and a sloped back support."><br><code>stand</code></td>
 </tr>
 </table>
 
-## Shopping list
+## Get the supplies
+
+Besides filament, you need the following supplies:
 
 | Item | 10x10 | 5x5 | Notes |
 | --- | --- | --- | --- |
-| Neodymium disc magnets, **6 × 2 mm** | 200 | 50 | Half go in the board, half in the meeples. Buy a few spares. |
-| CA glue (superglue), gel type | 1 | 1 | For the magnets, and the seam on the 10x10. |
-| Whiteboard sheet, cut into 60 × 18 mm strips | 10 strips | 5 strips | Self-adhesive dry-erase vinyl or thin magnetic whiteboard sheet. See [label depth](#label-recess-depth). |
-| 1.75 mm filament offcuts, 15 mm long | 3 | — | Alignment pins for the 10x10 seam. |
-| PLA: a main colour, plus one colour per game | 10 colours | 5 colours | Matte black on the board looks like the reference photo. |
+| Neodymium disc magnets, 6 × 2 mm | 200 | 50 | Half go in the board and half in the meeples. Buy a few spares. |
+| Cyanoacrylate (CA) glue, gel type | 1 | 1 | Also called superglue. Holds the magnets and the 10x10 seam. |
+| Whiteboard sheet, cut into 60 × 18 mm strips | 10 strips | 5 strips | Self-adhesive dry-erase vinyl or thin magnetic whiteboard sheet. For details, see [Choose the label recess depth](#choose-the-label-recess-depth). |
+| 1.75 mm filament offcuts, 15 mm long | 3 | 0 | Alignment pins for the 10x10 seam. |
+| PLA filament | 1 main color and 10 meeple colors | 1 main color and 5 meeple colors | Matte black for the board matches the reference photo. |
 
-## Print order
+## Print the parts
 
-Always start with the test piece. It takes about 15 minutes and tells you whether the
-board will fit your meeples, magnets, and label sheet before you commit to a long print.
+Start with the test coupon. It prints in about 15 minutes and shows whether the board
+fits your meeples, magnets, and label sheet before you start a long print.
 
-**10x10**
+To print the 10x10 version, print the parts in this order:
 
-1. `common/test_coupon.stl` and `common/meeple.stl`. Do the [fit check](#1-fit-check).
-2. `10x10/board_left.stl`, the longest print.
-3. `10x10/board_right.stl`.
-4. `10x10/stand.stl`.
-5. `10x10/meeple_plate_x10.stl` × 10, one per colour.
+1.  Print `common/test_coupon.stl` and `common/meeple.stl`, and then
+    [check the fit](#check-the-fit).
+2.  Print `10x10/board_left.stl`. This is the longest print.
+3.  Print `10x10/board_right.stl`.
+4.  Print `10x10/stand.stl`.
+5.  Print `10x10/meeple_plate_x10.stl` 10 times, once in each color.
 
-**5x5**
+To print the 5x5 version, print the parts in this order:
 
-1. `common/test_coupon.stl` and `common/meeple.stl`. Do the [fit check](#1-fit-check).
-2. `5x5/board.stl`.
-3. `5x5/stand.stl`.
-4. `5x5/meeple_plate_x5.stl` × 5, one per colour.
+1.  Print `common/test_coupon.stl` and `common/meeple.stl`, and then
+    [check the fit](#check-the-fit).
+2.  Print `5x5/board.stl`.
+3.  Print `5x5/stand.stl`.
+4.  Print `5x5/meeple_plate_x5.stl` five times, once in each color.
 
 > [!TIP]
-> The 5x5 board and stand fit on the bed together, so you can print them in one job. Put
-> both in PrusaSlicer and press **Arrange** (A).
+> The 5x5 board and stand fit on the bed together. To print them in one job, load both
+> files in PrusaSlicer and click **Arrange**, or press <kbd>A</kbd>.
 
-## Slicer settings
+## Configure the slicer
 
-Start from the stock **Original Prusa MK4S** printer profile and **Prusament PLA** (or
-Generic PLA) filament profile in PrusaSlicer. Then change only the settings below. They
-apply to both versions.
+In PrusaSlicer, start from the **Original Prusa MK4S** printer profile and the
+**Prusament PLA** or **Generic PLA** filament profile. Then change only the settings in
+the following sections. The settings are the same for both versions.
 
 ### Boards and test coupon
 
-| Setting | Value | Why |
+The following table lists the settings for the boards and the test coupon:
+
+| Setting | Value | Reason |
 | --- | --- | --- |
-| Print profile | **0.20mm STRUCTURAL** (or SPEED if you're in a hurry) | The 1.0 mm label recess and 3.0 mm pockets are exact multiples of 0.2 mm. |
-| Orientation | As exported: front face up, flat back on the bed | No supports. The pockets and recesses open upward. |
-| Perimeters | 3 | Gives stiff walls around every pocket. |
-| Top solid layers | 5 | Gives a clean front face. |
-| Infill | 15% gyroid | Plenty for a wall or shelf piece. |
-| Top fill pattern | Monotonic | Gives an even sheen across the front face. |
+| Print profile | **0.20mm STRUCTURAL**, or **0.20mm SPEED** for a faster print | The 1.0 mm label recess and the 3.0 mm pockets are exact multiples of the 0.2 mm layer height. |
+| Orientation | As exported: front face up, flat back on the bed | The pockets and recesses open upward, so no supports are needed. |
+| Perimeters | 3 | Makes stiff walls around each pocket. |
+| Top solid layers | 5 | Makes a clean front face. |
+| Infill | 15%, gyroid | Enough strength for a board that hangs or stands on a shelf. |
+| Top fill pattern | Monotonic | Gives the front face an even sheen. |
 | Supports | None | |
-| Brim | None | PLA on PEI doesn't need it. Add a 3 mm brim if the corners lift. |
-| Ironing (optional) | On, **All top surfaces** | Smooths the label floors so the stickers adhere better. Adds noticeable print time. |
+| Brim | None | PLA sticks well to a PEI print sheet. If the corners lift, add a 3 mm brim. |
+| Ironing (optional) | On, **All top surfaces** | Smooths the label floors so the strips stick better. Adds noticeable print time. |
 
 > [!TIP]
-> **Two-colour trick.** In PrusaSlicer's layer slider, add a **colour change (M600) at
-> 4.2 mm**. Everything up to the pocket floors prints in the first colour (for example
-> white). Everything above prints in the second (for example black). Each empty pocket
-> then shows a contrasting floor, similar to the reference photo.
+> To give the pockets a contrasting floor, like in the reference photo, add a color
+> change at 4.2 mm in the PrusaSlicer layer slider. The printer pauses so that you can
+> swap filament. Everything up to the pocket floors prints in the first color (for
+> example, white), and everything above prints in the second color (for example, black).
 
-**Before printing:** wash the steel sheet with warm water and dish soap. Large flat
-parts are the first to show adhesion problems from fingerprints. Either sheet works:
-textured PEI gives the back a nice finish, and smooth PEI gives a glossy back.
+Before you print a board, wash the print sheet with warm water and dish soap. Large flat
+parts are the most sensitive to fingerprints on the sheet. A textured sheet gives the
+back of the board a textured finish, and a smooth sheet gives it a glossy finish.
 
 ### Stand
 
+The following table lists the settings for the stand:
+
 | Setting | Value |
 | --- | --- |
-| Print profile | 0.20mm SPEED |
-| Orientation | As exported: lying on its long flat base. The slot opens upward. |
+| Print profile | **0.20mm SPEED** |
+| Orientation | As exported: lying on its long flat base, with the slot facing up |
 | Perimeters | 3 |
-| Infill | 15% gyroid |
+| Infill | 15%, gyroid |
 | Supports | None. The slot walls lean only 12°. |
 
 ### Meeples
 
-| Setting | Value | Why |
+The following table lists the settings for the meeples:
+
+| Setting | Value | Reason |
 | --- | --- | --- |
-| Print profile | **0.20mm STRUCTURAL** | The rounded top edge is made of 0.2 mm steps, so each step lines up with a layer. |
+| Print profile | **0.20mm STRUCTURAL** | The rounded top edge is made of 0.2 mm steps, so each step matches one layer. |
 | Orientation | As exported: magnet hole facing down | The hole opens onto the bed, so there's nothing to bridge. |
-| Perimeters | 3 | At this size the meeples come out almost solid, so they feel weighty. |
+| Perimeters | 3 | Makes the meeples almost solid, so they feel heavier. |
 | Infill | 20% | |
-| Elephant foot compensation | Leave at the profile default | The meeples also have a 0.3 mm bottom chamfer. |
+| Elephant foot compensation | Profile default | Corrects the slight bulge of the first layers. The meeples also have a 0.3 mm bottom chamfer. |
 | Supports | None | |
 
-Print **one plate per colour**. To print more at once, duplicate the plate in
-PrusaSlicer (right-click, Add instance), but every meeple in one print comes out in the
-same colour.
+Print one plate for each color. To print more meeples at once, right-click the plate in
+PrusaSlicer and click **Add instance**. All meeples in a single print come out in the
+same color.
 
-## Assembly
+## Assemble the board
 
-The steps are the same for both versions, except that [step 4](#4-join-the-two-halves-10x10-only)
-applies only to the 10x10.
+The assembly steps are the same for both versions, except that
+[Join the two halves](#join-the-two-halves-10x10-only) applies only to the 10x10 version.
 
-### 1. Fit check
+### Check the fit
 
-Use the test coupon and one meeple.
+Use the test coupon and one meeple to confirm the following:
 
-- [ ] A meeple drops into a pocket with your fingers and lifts out easily.
-- [ ] A magnet presses into the coupon's hole with firm thumb pressure, or slips in
-      with a little play if you plan to glue it.
-- [ ] A piece of your whiteboard sheet sits in the label recess at the depth you want.
+* [ ] A meeple drops into a pocket by hand and lifts out easily.
+* [ ] A magnet presses into the magnet hole with firm thumb pressure, or slips in with a
+      little play if you plan to glue it.
+* [ ] A piece of your whiteboard sheet sits in the label recess at the depth that you
+      want.
 
-If any of these fail, see [Troubleshooting](#troubleshooting).
+If any of these checks fail, see
+[Troubleshoot common problems](#troubleshoot-common-problems).
 
-### 2. Install the board magnets
+### Install the board magnets
 
-1. Stack all your magnets into one column. In a stack, every magnet's top face is the
-   same pole.
-2. Put a small drop of CA glue in a pocket's magnet hole. Slide the top magnet off the
-   stack sideways, keep it the same way up, and press it into the hole.
-3. Repeat for every pocket (100 on the 10x10, 25 on the 5x5), always taking the next
-   magnet from the top of the stack and never flipping it.
+Every board magnet must have the same pole facing out. If a magnet is flipped, that
+pocket pushes meeples away instead of holding them.
 
-> [!IMPORTANT]
-> Every board magnet must have the same pole facing out. If one is flipped, that pocket
-> will push meeples away instead of holding them.
+1.  Stack all the magnets into one column. In a stack, the top face of every magnet is
+    the same pole.
+2.  Put a small drop of CA glue in a pocket's magnet hole.
+3.  Slide the top magnet off the stack sideways. Keep it the same way up, and press it
+    into the hole.
+4.  Repeat steps 2 and 3 for every pocket: 100 on the 10x10 board or 25 on the 5x5
+    board. Always take the next magnet from the top of the stack, and don't flip it.
 
-### 3. Install the meeple magnets, using the board as a guide
+### Install the meeple magnets
 
-This method sets the meeple magnets the right way round automatically:
+With this method, the board magnets hold each meeple magnet the right way up while the
+glue sets.
 
-1. Place a loose magnet on top of a board magnet that's already installed. It snaps on
-   facing the right way.
-2. Put a drop of CA glue in a meeple's magnet hole.
-3. Lower the meeple, magnet hole down, onto the loose magnet in the pocket. Press, wait
-   about 30 seconds, then lift the meeple straight out. The magnet comes with it,
-   glued in correctly.
-4. Wipe away any glue squeeze-out before it reaches the board. A little petroleum jelly
-   on the pocket floor stops a meeple from being accidentally glued in.
+1.  Place a loose magnet on top of an installed board magnet. The loose magnet snaps
+    into place facing the right way.
+2.  Put a drop of CA glue in a meeple's magnet hole.
+3.  Lower the meeple, magnet hole down, onto the loose magnet in the pocket.
+4.  Press the meeple down, wait about 30 seconds, and then lift it straight out. The
+    magnet comes out glued inside the meeple.
+5.  Wipe away any excess glue before it reaches the board. A thin layer of petroleum
+    jelly on the pocket floor keeps excess glue from bonding the meeple to the board.
 
-### 4. Join the two halves (10x10 only)
+### Join the two halves (10x10 only)
 
-Skip this step for the 5x5. It's already one piece.
+The 5x5 board is a single piece, so skip this section for the 5x5 version.
 
-1. Dry-fit first. Push the two puzzle knobs of `board_left` into the sockets on
-   `board_right` and check that the front faces are flush. If a knob is tight, sand it
-   lightly.
-2. Cut 3 pieces of 1.75 mm filament, about 15 mm long. Glue them into the 3 pin holes on
-   the left half's seam edge so 7–8 mm sticks out.
-3. Put CA gel along the seam edge and around the knobs. Press the halves together on a
-   flat table, face down, so the front ends up perfectly flush.
-4. Let it cure for a few minutes before you stand it up.
+1.  Push the two puzzle knobs on `board_left` into the sockets on `board_right` without
+    glue. Check that the front faces are flush. If a knob is tight, sand it lightly.
+2.  Separate the halves. Cut three pieces of 1.75 mm filament, each about 15 mm long.
+3.  Glue the filament pieces into the three pin holes on the seam edge of the left half,
+    so that 7 to 8 mm of each piece sticks out.
+4.  Apply CA gel along the seam edge and around the knobs.
+5.  Place both halves face down on a flat table and press them together, so that the
+    front faces end up flush.
+6.  Wait a few minutes for the glue to cure before you stand the board up.
 
-### 5. Add the labels
+### Add the labels
 
-1. Cut one strip of whiteboard sheet per game (10 or 5) at **59.5 × 17.5 mm**. Making
-   them slightly undersize keeps them from catching on the recess edges.
-2. Peel the backing and press each strip into a recess.
-3. Write the game names with a fine dry-erase marker.
+1.  Cut one whiteboard strip for each game, at 59.5 × 17.5 mm. Strips that are slightly
+    smaller than the recess don't catch on its edges.
+2.  Peel off the backing and press each strip into a recess.
+3.  Write the game names with a fine-tip dry-erase marker.
 
-### 6. Display it
+### Display the board
 
-Set the stand on a shelf and drop the bottom edge of the board into the slot. The
-bottom border is 14 mm, so the stand's lip doesn't cover any pockets.
+Place the stand on a shelf, and then set the bottom edge of the board into the slot. The
+bottom border of the board is 14 mm tall, so the stand's front lip doesn't cover any
+pockets.
 
-## Troubleshooting
+## Troubleshoot common problems
+
+The following table lists common problems and how to fix them. Most fixes change a
+parameter in the `tracker.scad` file. After you change a parameter,
+[rebuild all files](#rebuild-all-files).
 
 | Problem | Fix |
 | --- | --- |
 | Meeples are tight in the pockets | Increase `pocket_clear` from 0.3 to 0.35 or 0.4. |
 | Meeples rattle in the pockets | Decrease `pocket_clear` to 0.2 or 0.25. |
-| Magnets won't press in | Increase `magnet_fit` from 0.2 to 0.3. |
-| Magnets fall out | Decrease `magnet_fit` to 0.1, or just glue them. |
-| Puzzle knobs too tight or loose (10x10) | Change `joint_clear` (default 0.15 per side). |
-| Pin holes are too tight for the filament (10x10) | Run a 2 mm drill bit through them by hand. |
-| Board corners lift off the bed | Clean the sheet with dish soap and add a 3 mm brim. |
-| Seam is visible on the front (10x10) | Glue face down on a flat surface. Fill any gap with a little filler or paint. |
-| Meeples don't attract, they repel | A meeple magnet is flipped. Pop it out and use the [board-as-guide method](#3-install-the-meeple-magnets-using-the-board-as-a-guide). |
+| Magnets don't press in | Increase `magnet_fit` from 0.2 to 0.3. |
+| Magnets fall out | Decrease `magnet_fit` to 0.1, or glue the magnets. |
+| Puzzle knobs are too tight or too loose (10x10) | Change `joint_clear`. The default is 0.15 mm on each side. |
+| Pin holes are too tight for the filament (10x10) | Turn a 2 mm drill bit through each hole by hand. |
+| Board corners lift off the bed | Wash the print sheet with dish soap and add a 3 mm brim. |
+| The seam is visible on the front (10x10) | Glue the halves face down on a flat surface. Fill any gap with filler or paint. |
+| A meeple repels the board instead of sticking | The meeple's magnet is flipped. Remove it and reinstall it as described in [Install the meeple magnets](#install-the-meeple-magnets). |
 
-After you change a setting, rebuild the STLs (see below).
+## Customize the design
 
-## Customizing the design
+All the geometry comes from one [OpenSCAD](https://openscad.org) file, `tracker.scad`.
+The `tracker.json` file stores the 10x10 and 5x5 versions as presets.
 
-All the geometry comes from one [OpenSCAD](https://openscad.org) file,
-[`tracker.scad`](tracker.scad). The two versions are saved as presets in
-[`tracker.json`](tracker.json).
+### Rebuild all files
 
-### Rebuild everything
+To export every STL file into the `stl/common`, `stl/10x10`, and `stl/5x5` folders and
+render both preview images, run the build script from the project folder:
 
-From this folder, run:
-
-```sh
-./build.sh
+```shell
+$ ./build.sh
 ```
 
-This exports every STL into `stl/common`, `stl/10x10`, and `stl/5x5`, and renders both
-preview images. Run it after any change to `tracker.scad`.
+Run the script after every change to the `tracker.scad` file.
 
 ### Edit in OpenSCAD
 
-1. Open `tracker.scad` in OpenSCAD.
-2. Open the **Customizer** panel (Window > Customizer).
-3. Choose the **10x10** or **5x5** preset from the drop-down at the top.
-4. Change any slider, choose a `part`, then render (F6) and export (F7).
+1.  Open the `tracker.scad` file in OpenSCAD.
+2.  Click **Window** > **Customizer**.
+3.  In the **Customizer** panel, select the **10x10** or **5x5** preset from the list at
+    the top.
+4.  Change any parameter and choose a `part`.
+5.  To render the part, press <kbd>F6</kbd>. To export it, press <kbd>F7</kbd>.
 
 ### Export one part from the command line
 
-```sh
-openscad -p tracker.json -P 5x5 -D 'part="board"' -o stl/5x5/board.stl tracker.scad
+To export a single part, run `openscad` with a preset and a part name. For example, the
+following command exports the 5x5 board:
+
+```shell
+$ openscad -p tracker.json -P 5x5 -D 'part="board"' -o stl/5x5/board.stl tracker.scad
 ```
 
-| `part` | Exports |
-| --- | --- |
-| `board` | Whole board in one piece. Only works if it fits the bed, as the 5x5 does. |
-| `board_left`, `board_right` | Two halves, for boards too big to print in one piece, like the 10x10. |
-| `stand` | Stand, `stand_len` long. |
-| `meeple_plate` | One row's worth of meeples: `cols` of them, or `plate_count` if set. |
-| `meeple`, `test_coupon` | Shared parts. |
-| `preview` | Assembled view. Export as `.png`. |
+The following table lists the values for `part`:
 
-When you render, the OpenSCAD console says whether the board fits the bed in one piece.
-If it doesn't, it gives the width of each half.
+| Value | Output |
+| --- | --- |
+| `board` | Whole board in one piece. Works only if the board fits the bed, like the 5x5. |
+| `board_left`, `board_right` | Two halves, for boards too big for the bed, like the 10x10. |
+| `stand` | Stand, `stand_len` millimeters long. |
+| `meeple_plate` | One row of meeples: as many as `cols`, or `plate_count` if you set it. |
+| `meeple`, `test_coupon` | Shared parts. |
+| `preview` | Assembled view. Export it as a PNG file. |
+
+When you render, the OpenSCAD console reports whether the board fits the bed in one
+piece. If it doesn't fit, the console reports the width of each half.
 
 ### Make another size
 
-Copy one of the presets in `tracker.json`, or set the values in the Customizer. For
-example, a 7x7 board is `rows = 7`, `cols = 7`.
+To make another size, copy one of the presets in the `tracker.json` file, or change the
+values in the **Customizer** panel. For example, a 7x7 board uses `rows = 7` and
+`cols = 7`. The following table lists the parameters for common changes:
 
-| Goal | Setting |
+| Change | Parameter |
 | --- | --- |
-| Different grid | `rows`, `cols` |
-| Stand length | `stand_len`. Make it about 60–70% of the board width. |
-| Where a large board splits | `split_after_col`. Pick it so both halves are a similar width. |
-| Bigger or smaller meeples | `meeple_size`, `meeple_t`, plus `pitch_x` and `pitch_y` |
-| Wider name strips | `label_w` |
-| Deeper or shallower name recess | `label_depth` |
+| Grid size | `rows`, `cols` |
+| Stand length | `stand_len`. Use about 60 to 70 percent of the board width. |
+| Split position for a large board | `split_after_col`. Choose a column that makes both halves a similar width. |
+| Meeple size | `meeple_size`, `meeple_t`, `pitch_x`, `pitch_y` |
+| Name strip width | `label_w` |
+| Name recess depth | `label_depth` |
 | No magnets | `use_magnets = false` |
-| Different magnet size, for example 5 × 3 mm | `magnet_d`, `magnet_h` |
-| Steeper or shallower lean on the stand | `stand_tilt` |
+| Magnet size, for example 5 × 3 mm | `magnet_d`, `magnet_h` |
+| Stand angle | `stand_tilt` |
 
 > [!WARNING]
-> A one-piece board must be no more than about **245 × 205 mm**. Anything bigger has to
-> be split into halves, and each half (including the 8.5 mm knobs) must be no more than
-> about 205 mm wide and 245 mm tall. As a guide, grids up to about 7 columns × 8 rows
-> print in one piece.
+> A one-piece board can be at most about 245 × 205 mm. A larger board must be split into
+> halves, and each half, including the 8.5 mm knobs, can be at most about 205 mm wide and
+> 245 mm tall. Grids up to 7 columns by 8 rows print in one piece.
 
-#### Label recess depth
+#### Choose the label recess depth
 
-The recess is 1.0 mm deep. Pick a depth for your sheet:
+The label recess is 1.0 mm deep by default. The following table suggests a depth for
+each type of sheet:
 
 | Sheet type | Typical thickness | Suggested `label_depth` |
 | --- | --- | --- |
-| Dry-erase vinyl sticker | 0.1–0.3 mm | 0.4–0.6 |
-| Thin magnetic whiteboard sheet | 0.5–0.8 mm | 1.0 (default) |
-| Thick whiteboard card | 1.0+ mm | 1.2–1.4 |
+| Dry-erase vinyl sticker | 0.1-0.3 mm | 0.4-0.6 |
+| Thin magnetic whiteboard sheet | 0.5-0.8 mm | 1.0 (default) |
+| Thick whiteboard card | 1.0 mm or more | 1.2-1.4 |
 
 ## Design reference
 
+The following table lists the key dimensions of the design:
+
 | Feature | Value |
 | --- | --- |
-| Grid pitch | 22 mm horizontal × 21 mm vertical |
+| Grid pitch | 22 mm horizontal, 21 mm vertical |
 | Borders | 10 mm left and right, 14 mm top and bottom |
-| Pocket | Meeple outline + 0.3 mm per side, 3.0 mm deep |
-| Magnet hole (board and meeple) | Ø 6.2 × 2.2 mm |
-| Name recess | 60 × 18 × 1.0 mm, one per row |
-| Meeple | 16 × 16 × 6 mm, 0.8 mm stepped rounding on top, 0.3 mm bottom chamfer |
-| 10x10 seam | Between columns 4 and 5. 2 puzzle knobs (Ø 8 mm head, 4.5 mm neck, 0.15 mm clearance) in the top and bottom borders, plus 3 × Ø 2 mm filament pin holes |
-| Stand | 7.6 mm slot, 12° lean, lip covers the bottom 10 mm. 180 mm long (10x10) or 140 mm (5x5) |
+| Pocket | Meeple outline plus 0.3 mm on each side, 3.0 mm deep |
+| Magnet hole, board and meeple | 6.2 mm diameter, 2.2 mm deep |
+| Name recess | 60 × 18 × 1.0 mm, one for each row |
+| Meeple | 16 × 16 × 6 mm, with a 0.8 mm stepped rounding on top and a 0.3 mm bottom chamfer |
+| 10x10 seam | Between columns 4 and 5. Two puzzle knobs in the top and bottom borders (8 mm head, 4.5 mm neck, 0.15 mm clearance), plus three 2 mm pin holes for filament pins. |
+| Stand | 7.6 mm slot, 12° lean, front lip covers the bottom 10 mm of the board. 180 mm long for the 10x10 and 140 mm long for the 5x5. |
 
-```text
+The project folder has the following structure:
+
+```none
 boardgame-challenge-tracker/
-├── README.md            this guide
-├── tracker.scad         editable source
+├── README.md            Project guide
+├── tracker.scad         Editable OpenSCAD source
 ├── tracker.json         10x10 and 5x5 presets
-├── build.sh             rebuilds all STLs and previews
+├── build.sh             Script that rebuilds all STL files and previews
 ├── stl/
 │   ├── common/          test_coupon, meeple
 │   ├── 10x10/           board_left, board_right, stand, meeple_plate_x10
 │   └── 5x5/             board, stand, meeple_plate_x5
-└── renders/             preview images
-    └── pieces/          one image per part
+└── renders/             Preview images
+    └── pieces/          One image for each part
 ```
