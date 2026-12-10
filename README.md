@@ -57,6 +57,17 @@ The ready-to-print STL files are in the `stl` folder, grouped by version. The fi
 weights in the following tables are estimates from the model volume. PrusaSlicer shows
 the exact weight and print time after you slice a part.
 
+Each board comes in two variants: with raised column numbers, and without them. Both
+variants have the raised logo. Pick one variant per board, and use the same variant for
+both halves of the 10x10 board.
+
+<table>
+<tr>
+<td><img src="renders/preview.png" width="420" alt="The 10x10 board with raised numbers 1 to 10 above the columns."><br>With numbers: <code>board_left.stl</code>, <code>board_right.stl</code>, <code>board.stl</code></td>
+<td><img src="renders/preview_no_numbers.png" width="420" alt="The 10x10 board with a plain top border above the columns, and the logo above the name column."><br>Without numbers: <code>board_left_no_numbers.stl</code>, <code>board_right_no_numbers.stl</code>, <code>board_no_numbers.stl</code></td>
+</tr>
+</table>
+
 ### Shared parts
 
 Both versions use the parts in the `stl/common` folder:
@@ -72,8 +83,10 @@ The `stl/10x10` folder contains the following parts:
 
 | File | Part | Size (mm) | Quantity | Approximate PLA |
 | --- | --- | --- | --- | --- |
-| `board_left.stl` | Name labels and columns 1 to 4 | 238 × 171 × 7 | 1 | 110-130 g |
-| `board_right.stl` | Columns 5 to 10 | 238 × 142 × 7 | 1 | 95-115 g |
+| `board_left.stl` | Name labels and columns 1 to 4, with column numbers | 238 × 171 × 7 | 1 | 110-130 g |
+| `board_right.stl` | Columns 5 to 10, with column numbers | 238 × 142 × 7 | 1 | 95-115 g |
+| `board_left_no_numbers.stl` | Name labels and columns 1 to 4, without column numbers | 238 × 171 × 7 | 1 | 110-130 g |
+| `board_right_no_numbers.stl` | Columns 5 to 10, without column numbers | 238 × 142 × 7 | 1 | 95-115 g |
 | `stand.stl` | Stand that holds the board at a 12° lean | 180 × 58 × 36 | 1 | 60-80 g |
 | `meeple_plate_x10.stl` | 10 meeples | 96 × 36 × 6 | 10, one per color | 10 g each |
 
@@ -83,7 +96,8 @@ The `stl/5x5` folder contains the following parts:
 
 | File | Part | Size (mm) | Quantity | Approximate PLA |
 | --- | --- | --- | --- | --- |
-| `board.stl` | Whole board with five name labels and a 5 × 5 grid | 196 × 133 × 7 | 1 | 70-90 g |
+| `board.stl` | Whole board with five name labels and a 5 × 5 grid, with column numbers | 196 × 133 × 7 | 1 | 70-90 g |
+| `board_no_numbers.stl` | Whole board with five name labels and a 5 × 5 grid, without column numbers | 196 × 133 × 7 | 1 | 70-90 g |
 | `stand.stl` | Stand that holds the board at a 12° lean | 140 × 58 × 36 | 1 | 50-65 g |
 | `meeple_plate_x5.stl` | 5 meeples | 96 × 16 × 6 | 5, one per color | 5 g each |
 
@@ -121,7 +135,9 @@ Besides filament, you need the following supplies:
 ## Print the parts
 
 Start with the test coupon. It prints in about 15 minutes and shows whether the board
-fits your meeples, magnets, and label sheet before you start a long print.
+fits your meeples, magnets, and label sheet before you start a long print. In the
+following steps, use the `_no_numbers` board files instead if you want the board without
+column numbers.
 
 To print the 10x10 version, print the parts in this order:
 
@@ -187,6 +203,12 @@ you swap the filament, and the print continues. You don't need a multi-material 
 
 To add the color change, follow these steps for each board file. For the 10x10 version,
 do this for both `board_left.stl` and `board_right.stl`.
+
+> [!NOTE]
+> On the boards without numbers, only the logo stands above the face. The color change
+> works the same way on `board_left_no_numbers.stl` and `board_no_numbers.stl`.
+> `board_right_no_numbers.stl` has no raised details, so it prints entirely in the board
+> color, with no color change.
 
 1.  Load the filament for the board color in the printer.
 2.  In PrusaSlicer, open the board file and apply the
@@ -460,8 +482,8 @@ boardgame-challenge-tracker/
 ├── build.sh             Script that rebuilds all STL files and previews
 ├── stl/
 │   ├── common/          test_coupon, meeple
-│   ├── 10x10/           board_left, board_right, stand, meeple_plate_x10
-│   └── 5x5/             board, stand, meeple_plate_x5
+│   ├── 10x10/           board_left, board_right (with and without numbers), stand, meeple_plate_x10
+│   └── 5x5/             board (with and without numbers), stand, meeple_plate_x5
 └── renders/             Preview images
     └── pieces/          One image for each part
 ```
