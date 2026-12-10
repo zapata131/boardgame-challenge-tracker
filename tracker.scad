@@ -66,7 +66,19 @@ stand_len    = 180;   // length of the cradle
 stand_tilt   = 12;    // lean-back angle, degrees
 stand_slot_clear = 0.6;
 
+/* [Logo] */
+logo_file        = "assets/lamatatena.svg";
+logo_aspect      = 6.513;  // width / height of the logo artwork
+board_logo       = true;   // raised logo in the top border
+board_logo_h     = 8;      // logo height on the board
+board_logo_raise = 0.6;    // how far the logo stands out from the face
+board_logo_pos   = "labels"; // [labels: above the name column, right: above the last columns]
+stand_logo       = true;   // engraved logo on the front of the stand
+stand_logo_h     = 7;
+stand_logo_depth = 0.6;
+
 $fn = 48;
+$logo = true;   // preview turns this off and draws the logo in its own color
 
 // ----------------- Derived values -----------------
 grid_x0  = margin_side + label_w + label_gap;
@@ -77,6 +89,12 @@ floor_z  = board_t - pocket_depth;
 
 function cell_x(c) = grid_x0 + (c + 0.5) * pitch_x;
 function cell_y(r) = margin_tb + (r + 0.5) * pitch_y;
+
+// Centre of the board logo: in the top border, above the name labels or the grid.
+board_logo_w = board_logo_h * logo_aspect;
+logo_cx = board_logo_pos == "right" ? board_w - margin_side - board_logo_w / 2
+                                    : margin_side + label_w / 2;
+logo_cy = board_h - margin_tb / 2;
 
 // Does the whole board fit the MK4S bed (250 x 210, with a little margin)?
 one_piece = max(board_w, board_h) <= 245 && min(board_w, board_h) <= 205;
@@ -175,6 +193,18 @@ module board_full() {
                 translate([cell_x(c), cell_y(r), 0]) pocket();
         }
     }
+    if (board_logo && $logo) board_logo3d();
+}
+
+// Logo artwork, centred on the origin, h mm tall.
+module logo2d(h) {
+    translate([-h * logo_aspect / 2, -h / 2])
+        resize([h * logo_aspect, h]) import(logo_file);
+}
+
+module board_logo3d() {
+    translate([logo_cx, logo_cy, board_t - 0.01])
+        linear_extrude(board_logo_raise + 0.01) logo2d(board_logo_h);
 }
 
 // Puzzle knobs sit in the top and bottom borders, clear of the pockets.
@@ -249,7 +279,13 @@ module stand2d() {
 }
 
 module stand() {
-    rotate([90, 0, 90]) linear_extrude(stand_len) stand2d();
+    difference() {
+        rotate([90, 0, 90]) linear_extrude(stand_len) stand2d();
+        // Engraved logo on the flat part of the front face (below the lip chamfer).
+        if (stand_logo)
+            translate([stand_len / 2, stand_logo_depth, 5])
+                rotate([90, 0, 0]) linear_extrude(stand_logo_depth + 0.01) logo2d(stand_logo_h);
+    }
 }
 
 // =====================================================================
@@ -281,8 +317,9 @@ module preview() {
     color("DimGray") translate([(board_w - stand_len) / 2, 0, 0]) stand();
     // board, standing in the slot and leaning back
     translate([0, 12 + 0.3, 4]) rotate([90 - tilt, 0, 0]) translate([0, 0, -board_t]) {
-        if (one_piece) color("#222") board_full();
-        else { color("#222") board_left(); color("#2a2a2a") board_right(); }
+        if (one_piece) color("#222") board_full($logo = false);
+        else { color("#222") board_left($logo = false); color("#2a2a2a") board_right($logo = false); }
+        if (board_logo) color("WhiteSmoke") board_logo3d();
         // whiteboard sheets
         for (r = [0 : rows - 1])
             color("WhiteSmoke") translate([margin_side + label_w / 2, cell_y(r), board_t - label_depth])

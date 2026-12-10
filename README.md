@@ -12,6 +12,8 @@
 This project is a 3D-printable display board for a board game challenge. You write the
 game names on small whiteboard strips that sit in recesses on the board. You track each
 play with a magnetic *meeple*, the small person-shaped piece used in many board games.
+The La Matatena logo is raised on the top border of the board and engraved on the front
+of the stand.
 
 The project has two versions, both sized for a Prusa MK4S printer (250 × 210 mm bed).
 The following table compares them:
@@ -88,14 +90,19 @@ The following images show each part:
 
 <table>
 <tr>
-<td><img src="renders/pieces/board_left.png" width="260" alt="Left half of the 10x10 board, with 10 label recesses, four columns of meeple pockets, and two puzzle knobs on the right edge."><br><code>10x10/board_left</code></td>
+<td><img src="renders/pieces/board_left.png" width="260" alt="Left half of the 10x10 board, with the raised logo above 10 label recesses, four columns of meeple pockets, and two puzzle knobs on the right edge."><br><code>10x10/board_left</code></td>
 <td><img src="renders/pieces/board_right.png" width="260" alt="Right half of the 10x10 board, with six columns of meeple pockets and two knob sockets on the left edge."><br><code>10x10/board_right</code></td>
-<td><img src="renders/pieces/board_5x5.png" width="260" alt="The one-piece 5x5 board, with five label recesses and a five-by-five grid of meeple pockets."><br><code>5x5/board</code></td>
+<td><img src="renders/pieces/board_5x5.png" width="260" alt="The one-piece 5x5 board, with the raised logo above five label recesses and a five-by-five grid of meeple pockets."><br><code>5x5/board</code></td>
 </tr>
 <tr>
 <td><img src="renders/pieces/meeple.png" width="260" alt="Top of a meeple, showing the stepped rounded edge."><br><code>meeple</code> (top)</td>
 <td><img src="renders/pieces/meeple_back.png" width="260" alt="Bottom of a meeple, showing the round magnet hole."><br><code>meeple</code> (magnet side)</td>
-<td><img src="renders/pieces/stand.png" width="260" alt="The stand: a long base with a front lip, an angled slot, and a sloped back support."><br><code>stand</code></td>
+<td><img src="renders/pieces/stand.png" width="260" alt="The stand: a long base with a front lip, an angled slot, a sloped back support, and the logo engraved on the front."><br><code>stand</code></td>
+</tr>
+<tr>
+<td><img src="renders/pieces/logo_board.png" width="260" alt="Close-up of the La Matatena logo raised on the top border of the board, above the first label recess."><br>Logo on the board</td>
+<td><img src="renders/pieces/logo_stand.png" width="260" alt="Close-up of the La Matatena logo engraved on the front face of the stand."><br>Logo on the stand</td>
+<td><img src="renders/pieces/test_coupon.png" width="260" alt="The test coupon, with part of a label recess and two meeple pockets."><br><code>test_coupon</code></td>
 </tr>
 </table>
 
@@ -164,6 +171,11 @@ The following table lists the settings for the boards and the test coupon:
 > change at 4.2 mm in the PrusaSlicer layer slider. The printer pauses so that you can
 > swap filament. Everything up to the pocket floors prints in the first color (for
 > example, white), and everything above prints in the second color (for example, black).
+
+> [!TIP]
+> To print the board logo in a contrasting color, add a color change at 7.2 mm. The logo
+> stands 0.6 mm above the face, so its three layers print in the new color. You can use
+> this color change together with the 4.2 mm color change for the pocket floors.
 
 Before you print a board, wash the print sheet with warm water and dish soap. Large flat
 parts are the most sensitive to fingerprints on the sheet. A textured sheet gives the
@@ -353,6 +365,11 @@ values in the **Customizer** panel. For example, a 7x7 board uses `rows = 7` and
 | No magnets | `use_magnets = false` |
 | Magnet size, for example 5 × 3 mm | `magnet_d`, `magnet_h` |
 | Stand angle | `stand_tilt` |
+| Board logo on or off | `board_logo` |
+| Board logo size | `board_logo_h`. The width follows from `logo_aspect`. |
+| Board logo position | `board_logo_pos`: `labels` (above the name column) or `right` (above the last columns) |
+| Stand logo on or off, and its size | `stand_logo`, `stand_logo_h` |
+| A different logo | Save it as an SVG file in the `assets` folder. Set `logo_file` to its path and `logo_aspect` to its width divided by its height. |
 
 > [!WARNING]
 > A one-piece board can be at most about 245 × 205 mm. A larger board must be split into
@@ -384,6 +401,8 @@ The following table lists the key dimensions of the design:
 | Meeple | 16 × 16 × 6 mm, with a 0.8 mm stepped rounding on top and a 0.3 mm bottom chamfer |
 | 10x10 seam | Between columns 4 and 5. Two puzzle knobs in the top and bottom borders (8 mm head, 4.5 mm neck, 0.15 mm clearance), plus three 2 mm pin holes for filament pins. |
 | Stand | 7.6 mm slot, 12° lean, front lip covers the bottom 10 mm of the board. 180 mm long for the 10x10 and 140 mm long for the 5x5. |
+| Board logo | 8 mm tall and 52 mm wide, raised 0.6 mm, centered in the top border above the name column |
+| Stand logo | 7 mm tall and 46 mm wide, engraved 0.6 mm deep, centered on the front face |
 
 The project folder has the following structure:
 
@@ -393,6 +412,7 @@ boardgame-challenge-tracker/
 ├── CONTRIBUTING.md      Branching and merge workflow
 ├── tracker.scad         Editable OpenSCAD source
 ├── tracker.json         10x10 and 5x5 presets
+├── assets/              La Matatena logo: original PNG and traced SVG
 ├── build.sh             Script that rebuilds all STL files and previews
 ├── stl/
 │   ├── common/          test_coupon, meeple
