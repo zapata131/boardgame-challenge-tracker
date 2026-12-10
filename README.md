@@ -121,6 +121,30 @@ The following images show each part:
 </tr>
 </table>
 
+### Magnet options
+
+You can install the magnets in one of two ways. The following table compares them:
+
+| | Open holes | Embedded magnets |
+| --- | --- | --- |
+| How | Print the parts, and then glue a magnet into each open hole. | Pause the print partway, drop the magnets into hidden pockets, and resume. The printer seals them in. |
+| Look | A round magnet visible in each pocket floor and under each meeple | Smooth pocket floors and meeple bases, with no visible magnets |
+| Glue for magnets | Yes | No |
+| Fixable later | Yes. You can pull out and flip a wrong magnet. | No. A flipped or missing magnet is sealed in. |
+| Holding force | Stronger. The magnets almost touch. | A little weaker. About 1.2 mm of plastic sits between the magnets. |
+| Files | `stl/<version>/` and `stl/common/` | `stl/<version>/embedded-magnets/` and `stl/common/embedded-magnets/` |
+
+The embedded-magnet folders hold the same parts as the regular folders, with the same
+file names: boards with and without numbers, the meeple plates, a single meeple, and
+the test coupon. The stands have no magnets, so they exist only in the regular folders.
+You can mix methods. For example, you can embed the board magnets and glue the meeple
+magnets.
+
+The following cutaway shows the embedded version. The magnet pockets are closed under
+the pocket floor of the board and inside the base of the meeple:
+
+<img src="renders/pieces/section_embedded.png" width="520" alt="Cutaway of the embedded-magnet test coupon and meeple. Each magnet pocket is a closed cavity under the pocket floor of the board and inside the base of the meeple.">
+
 ## Get the supplies
 
 Besides filament, you need the following supplies:
@@ -128,7 +152,8 @@ Besides filament, you need the following supplies:
 | Item | 10x10 | 5x5 | Notes |
 | --- | --- | --- | --- |
 | Neodymium disc magnets, 6 × 2 mm | 200 | 50 | Half go in the board and half in the meeples. Buy a few spares. |
-| Cyanoacrylate (CA) glue, gel type | 1 | 1 | Also called superglue. Holds the magnets and the 10x10 seam. |
+| Cyanoacrylate (CA) glue, gel type | 1 | 1 | Also called superglue. Holds the open-hole magnets and the 10x10 seam. |
+| Plastic tweezers or a wooden skewer | 1 | 1 | Only for embedded magnets. Steel tweezers grab the magnets. |
 | Whiteboard sheet, cut into 60 × 18 mm strips | 10 strips | 5 strips | Self-adhesive dry-erase vinyl or thin magnetic whiteboard sheet. For details, see [Choose the label recess depth](#choose-the-label-recess-depth). |
 | PLA filament | 1 main color and 10 meeple colors | 1 main color and 5 meeple colors | Matte black for the board matches the reference photo. |
 
@@ -138,6 +163,10 @@ Start with the test coupon. It prints in about 15 minutes and shows whether the 
 fits your meeples, magnets, and label sheet before you start a long print. In the
 following steps, use the `_no_numbers` board files instead if you want the board without
 column numbers.
+
+For embedded magnets, use the files with the same names from the `embedded-magnets`
+folders, and add a pause to each print as described in
+[Embed the magnets during the print](#embed-the-magnets-during-the-print).
 
 To print the 10x10 version, print the parts in this order:
 
@@ -236,6 +265,63 @@ To also give the pocket floors a contrasting color, add a second color change at
 swap filament twice: for example, white pocket floors, a black face, and white logo and
 numbers.
 
+### Embed the magnets during the print
+
+Skip this section if you use the open-hole files. For the embedded-magnet files, you
+add a pause to the print. The printer stops right before it closes the magnet pockets,
+you drop in the magnets, and the printer seals them under the next layers.
+
+The following table lists the pause height for each file:
+
+| File | Pause at | Magnets per print |
+| --- | --- | --- |
+| `embedded-magnets/board_left.stl` and `board_left_no_numbers.stl` | 3.60 mm | 40 |
+| `embedded-magnets/board_right.stl` and `board_right_no_numbers.stl` | 3.60 mm | 60 |
+| `embedded-magnets/board.stl` and `board_no_numbers.stl` (5x5) | 3.60 mm | 25 |
+| `embedded-magnets/test_coupon.stl` | 3.60 mm | 2 |
+| `embedded-magnets/meeple_plate_x10.stl` | 2.80 mm | 10 |
+| `embedded-magnets/meeple_plate_x5.stl` | 2.80 mm | 5 |
+| `embedded-magnets/meeple.stl` | 2.80 mm | 1 |
+
+Before you start, prepare the following:
+
+* Stack the magnets into one column. In a stack, the top face of every magnet is the
+  same pole.
+* Get plastic tweezers or a wooden skewer. Steel tweezers grab the magnets.
+* Keep the magnet stack a hand's width away from the print, so that loose magnets don't
+  jump into the wrong pocket.
+
+To add the pause and insert the magnets, follow these steps:
+
+1.  In PrusaSlicer, open the file, apply the settings for the part, and click
+    **Slice now**.
+2.  In the **Preview** tab, drag the top handle of the vertical layer slider to the pause
+    height in the preceding table. At this height, the preview shows the open magnet
+    pockets with no layer over them yet.
+3.  Right-click the plus icon next to the handle, and then click
+    **Add pause print (M601)**. If PrusaSlicer asks for a message, enter a reminder such
+    as `Insert magnets`.
+4.  If you also want a [second color](#print-the-logo-and-numbers-in-a-second-color),
+    add the color change at 7.20 mm. One print can have both the pause and the color
+    change.
+5.  Click **Export G-code**, and then start the print.
+6.  When the printer pauses, it moves the print head out of the way. Slide the top
+    magnet off the stack, keep it the same way up, and drop it into a magnet pocket.
+    Repeat for every pocket.
+7.  Check that every pocket has a magnet, all sitting flat. A missing magnet can't be
+    added after the pocket is sealed.
+8.  On the printer screen, choose **Resume**. The printer closes the pockets and
+    finishes the part.
+
+Place every magnet, in the board and in the meeples, with the same face up as it comes
+off the stack. The meeples print upside down compared to how they sit on the board, so
+this rule makes each meeple magnet face its board magnet with the opposite pole, and
+they attract.
+
+> [!TIP]
+> The steel print sheet pulls the magnets down and holds them flat in their pockets
+> while the printer covers them, so you don't need glue.
+
 ### Stand
 
 The following table lists the settings for the stand:
@@ -269,14 +355,18 @@ same color.
 
 The assembly steps are the same for both versions, except that
 [Join the two halves](#join-the-two-halves-10x10-only) applies only to the 10x10 version.
+If you embedded the magnets during the print, skip the two sections about installing
+magnets.
 
 ### Check the fit
 
 Use the test coupon and one meeple to confirm the following:
 
 * [ ] A meeple drops into a pocket by hand and lifts out easily.
-* [ ] A magnet presses into the magnet hole with firm thumb pressure, or slips in with a
-      little play if you plan to glue it.
+* [ ] For open holes: a magnet presses into the magnet hole with firm thumb pressure, or
+      slips in with a little play if you plan to glue it.
+* [ ] For embedded magnets: a meeple with an embedded magnet snaps into a pocket of the
+      embedded test coupon and stays put when you turn the coupon upside down.
 * [ ] A piece of your whiteboard sheet sits in the label recess at the depth that you
       want.
 
@@ -284,6 +374,8 @@ If any of these checks fail, see
 [Troubleshoot common problems](#troubleshoot-common-problems).
 
 ### Install the board magnets
+
+This section applies only to the open-hole files.
 
 Every board magnet must have the same pole facing out. If a magnet is flipped, that
 pocket pushes meeples away instead of holding them.
@@ -297,6 +389,8 @@ pocket pushes meeples away instead of holding them.
     board. Always take the next magnet from the top of the stack, and don't flip it.
 
 ### Install the meeple magnets
+
+This section applies only to the open-hole files.
 
 With this method, the board magnets hold each meeple magnet the right way up while the
 glue sets.
@@ -361,7 +455,9 @@ parameter in the `tracker.scad` file. After you change a parameter,
 | Puzzle knobs are too tight or too loose (10x10) | Change `joint_clear`. The default is 0.15 mm on each side. |
 | Board corners lift off the bed | Wash the print sheet with dish soap and add a 3 mm brim. |
 | The seam is visible on the front (10x10) | Glue the halves face up on a flat surface, pressing both down so that the faces stay flush. Fill any gap with filler or paint. |
-| A meeple repels the board instead of sticking | The meeple's magnet is flipped. Remove it and reinstall it as described in [Install the meeple magnets](#install-the-meeple-magnets). |
+| A meeple repels the board instead of sticking | The meeple's magnet is flipped. For open holes, remove it and reinstall it as described in [Install the meeple magnets](#install-the-meeple-magnets). For embedded magnets, reprint that meeple. |
+| An embedded magnet tilts or lifts before the printer covers it | Pause again if needed, and press it flat with the skewer. A tiny dot of glue under the magnet also holds it. |
+| Meeples with embedded magnets hold too weakly | Reduce `board_cover` to 0.4 and `meeple_floor` to 0.2 for thinner skins, or use 6 × 3 mm magnets and set `magnet_h = 3`. |
 
 ## Customize the design
 
@@ -426,6 +522,8 @@ values in the **Customizer** panel. For example, a 7x7 board uses `rows = 7` and
 | Name strip width | `label_w` |
 | Name recess depth | `label_depth` |
 | No magnets | `use_magnets = false` |
+| Open holes or embedded magnets | `magnet_mode`: `open` or `embedded`. The OpenSCAD console reports the pause heights for embedded magnets. |
+| Plastic over embedded magnets | `board_cover` (default 0.6 mm) and `meeple_floor` (default 0.4 mm). Keep them multiples of `layer_h`. |
 | Magnet size, for example 5 × 3 mm | `magnet_d`, `magnet_h` |
 | Stand angle | `stand_tilt` |
 | Board logo on or off | `board_logo` |
@@ -462,6 +560,7 @@ The following table lists the key dimensions of the design:
 | Borders | 10 mm left and right, 14 mm top and bottom |
 | Pocket | Meeple outline plus 0.3 mm on each side, 3.0 mm deep |
 | Magnet hole, board and meeple | 6.2 mm diameter, 2.2 mm deep |
+| Embedded magnet pocket | 6.3 mm diameter, 2.2 mm tall. In the board, from 1.2 to 3.4 mm, under a 0.6 mm skin. In the meeple, from 0.4 to 2.6 mm, over a 0.4 mm skin. |
 | Name recess | 60 × 18 × 1.0 mm, one for each row |
 | Meeple | 16 × 16 × 6 mm, with a 0.8 mm stepped rounding on top and a 0.3 mm bottom chamfer |
 | 10x10 seam | Between columns 4 and 5. Two puzzle knobs in the top and bottom borders (7 mm head, 4 mm neck, 0.15 mm clearance). The halves join from above, like jigsaw pieces, and are glued face up. |
@@ -482,8 +581,11 @@ boardgame-challenge-tracker/
 ├── build.sh             Script that rebuilds all STL files and previews
 ├── stl/
 │   ├── common/          test_coupon, meeple
+│   │   └── embedded-magnets/  Same parts, with sealed magnet pockets
 │   ├── 10x10/           board_left, board_right (with and without numbers), stand, meeple_plate_x10
+│   │   └── embedded-magnets/  Boards and meeple plate, with sealed magnet pockets
 │   └── 5x5/             board (with and without numbers), stand, meeple_plate_x5
+│       └── embedded-magnets/  Boards and meeple plate, with sealed magnet pockets
 └── renders/             Preview images
     └── pieces/          One image for each part
 ```
