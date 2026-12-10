@@ -57,9 +57,6 @@ joint_clear  = 0.15;  // gap in the puzzle-knob joint, per side
 knob_d       = 7;     // puzzle knob head diameter
 knob_neck    = 4;     // puzzle knob neck width
 knob_reach   = 7;     // how far the knob reaches into the right half (keeps clear of column numbers)
-pin_d        = 2.0;   // alignment pin holes (use 1.75 mm filament as pins)
-pin_len      = 8;     // pin hole depth on each side of the joint
-pin_z        = 2.3;   // pin hole height from the back face
 
 /* [Stand] */
 stand_len    = 180;   // length of the cradle
@@ -226,9 +223,9 @@ module board_logo3d() {
 }
 
 // Puzzle knobs sit in the top and bottom borders, clear of the pockets.
+// The halves join like jigsaw pieces: the right half is lowered onto the knobs
+// from above. Don't add pins across the seam; they would block that motion.
 knob_ys = [margin_tb / 2, board_h - margin_tb / 2];
-// Alignment pins sit on row boundaries, below the pocket floors.
-pin_ys  = [margin_tb + 2 * pitch_y, margin_tb + 5 * pitch_y, margin_tb + 8 * pitch_y];
 
 module knob2d(grow = 0) {
     for (y = knob_ys) offset(delta = grow) {
@@ -237,35 +234,23 @@ module knob2d(grow = 0) {
     }
 }
 
-module pin_holes() {
-    for (y = pin_ys)
-        translate([split_x - pin_len, y, pin_z])
-            rotate([0, 90, 0]) cylinder(d = pin_d, h = 2 * pin_len, $fn = 24);
-}
-
 module board_left() {
-    difference() {
-        intersection() {
-            board_full();
-            translate([0, 0, -1]) linear_extrude(board_t + 2) union() {
-                translate([-1, -1]) square([split_x + 1, board_h + 2]);
-                knob2d(-joint_clear / 2);
-            }
+    intersection() {
+        board_full();
+        translate([0, 0, -1]) linear_extrude(board_t + 2) union() {
+            translate([-1, -1]) square([split_x + 1, board_h + 2]);
+            knob2d(-joint_clear / 2);
         }
-        pin_holes();
     }
 }
 
 module board_right() {
-    difference() {
-        intersection() {
-            board_full();
-            translate([0, 0, -1]) linear_extrude(board_t + 2) difference() {
-                translate([split_x, -1]) square([board_w - split_x + 1, board_h + 2]);
-                knob2d(joint_clear / 2);
-            }
+    intersection() {
+        board_full();
+        translate([0, 0, -1]) linear_extrude(board_t + 2) difference() {
+            translate([split_x, -1]) square([board_w - split_x + 1, board_h + 2]);
+            knob2d(joint_clear / 2);
         }
-        pin_holes();
     }
 }
 

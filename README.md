@@ -116,7 +116,6 @@ Besides filament, you need the following supplies:
 | Neodymium disc magnets, 6 × 2 mm | 200 | 50 | Half go in the board and half in the meeples. Buy a few spares. |
 | Cyanoacrylate (CA) glue, gel type | 1 | 1 | Also called superglue. Holds the magnets and the 10x10 seam. |
 | Whiteboard sheet, cut into 60 × 18 mm strips | 10 strips | 5 strips | Self-adhesive dry-erase vinyl or thin magnetic whiteboard sheet. For details, see [Choose the label recess depth](#choose-the-label-recess-depth). |
-| 1.75 mm filament offcuts, 15 mm long | 3 | 0 | Alignment pins for the 10x10 seam. |
 | PLA filament | 1 main color and 10 meeple colors | 1 main color and 5 meeple colors | Matte black for the board matches the reference photo. |
 
 ## Print the parts
@@ -293,15 +292,24 @@ glue sets.
 
 The 5x5 board is a single piece, so skip this section for the 5x5 version.
 
-1.  Push the two puzzle knobs on `board_left` into the sockets on `board_right` without
-    glue. Check that the front faces are flush. If a knob is tight, sand it lightly.
-2.  Separate the halves. Cut three pieces of 1.75 mm filament, each about 15 mm long.
-3.  Glue the filament pieces into the three pin holes on the seam edge of the left half,
-    so that 7 to 8 mm of each piece sticks out.
-4.  Apply CA gel along the seam edge and around the knobs.
-5.  Place both halves face down on a flat table and press them together, so that the
-    front faces end up flush.
-6.  Wait a few minutes for the glue to cure before you stand the board up.
+The halves join like jigsaw puzzle pieces. The knobs on `board_left` are wider at the
+tip than at the neck, so the right half goes on from above: you lower its sockets onto
+the knobs. The halves can't slide together sideways.
+
+Glue the halves face up. Both halves are the same thickness, so when their flat backs
+rest on a flat table, the front faces line up flush. Don't glue them face down: the raised
+logo and numbers would tilt the board.
+
+1.  Place `board_left` face up on a flat table, such as a glass table or the printer's
+    steel sheet.
+2.  Without glue, lower `board_right` onto it so that its sockets drop over the knobs.
+    Check that the seam closes and that the faces are flush. If a knob is tight, sand it
+    lightly and try again.
+3.  Lift `board_right` off. Apply CA gel along the seam edge of `board_left` and around
+    the knobs.
+4.  Lower `board_right` back onto the knobs. Push the halves together to close the seam,
+    and press both halves down against the table so that the faces stay flush.
+5.  Wait a few minutes for the glue to cure before you stand the board up.
 
 ### Add the labels
 
@@ -329,9 +337,8 @@ parameter in the `tracker.scad` file. After you change a parameter,
 | Magnets don't press in | Increase `magnet_fit` from 0.2 to 0.3. |
 | Magnets fall out | Decrease `magnet_fit` to 0.1, or glue the magnets. |
 | Puzzle knobs are too tight or too loose (10x10) | Change `joint_clear`. The default is 0.15 mm on each side. |
-| Pin holes are too tight for the filament (10x10) | Turn a 2 mm drill bit through each hole by hand. |
 | Board corners lift off the bed | Wash the print sheet with dish soap and add a 3 mm brim. |
-| The seam is visible on the front (10x10) | Glue the halves face down on a flat surface. Fill any gap with filler or paint. |
+| The seam is visible on the front (10x10) | Glue the halves face up on a flat surface, pressing both down so that the faces stay flush. Fill any gap with filler or paint. |
 | A meeple repels the board instead of sticking | The meeple's magnet is flipped. Remove it and reinstall it as described in [Install the meeple magnets](#install-the-meeple-magnets). |
 
 ## Customize the design
@@ -435,7 +442,7 @@ The following table lists the key dimensions of the design:
 | Magnet hole, board and meeple | 6.2 mm diameter, 2.2 mm deep |
 | Name recess | 60 × 18 × 1.0 mm, one for each row |
 | Meeple | 16 × 16 × 6 mm, with a 0.8 mm stepped rounding on top and a 0.3 mm bottom chamfer |
-| 10x10 seam | Between columns 4 and 5. Two puzzle knobs in the top and bottom borders (7 mm head, 4 mm neck, 0.15 mm clearance), plus three 2 mm pin holes for filament pins. |
+| 10x10 seam | Between columns 4 and 5. Two puzzle knobs in the top and bottom borders (7 mm head, 4 mm neck, 0.15 mm clearance). The halves join from above, like jigsaw pieces, and are glued face up. |
 | Stand | 7.6 mm slot, 12° lean, front lip covers the bottom 10 mm of the board. 180 mm long for the 10x10 and 140 mm long for the 5x5. |
 | Board logo | 8 mm tall and 52 mm wide, raised 0.6 mm, centered in the top border above the name column |
 | Column numbers | Liberation Sans Bold, about 5 mm tall, raised 0.6 mm, centered above each column in the top border |
