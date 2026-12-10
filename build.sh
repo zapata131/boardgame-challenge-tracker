@@ -34,4 +34,30 @@ export_part 5x5 meeple_plate   stl/5x5/meeple_plate_x5.stl
 echo "Previews"
 openscad $OPTS $IMG --camera=0,0,0,80,0,-20,0 -p tracker.json -P 10x10 -D 'part="preview"' -o renders/preview.png     "$SCAD" 2>/dev/null
 openscad $OPTS $IMG --camera=0,0,0,80,0,-20,0 -p tracker.json -P 5x5   -D 'part="preview"' -o renders/preview_5x5.png "$SCAD" 2>/dev/null
+
+# Per-part images. Each one renders a small wrapper file that includes tracker.scad.
+# Presets don't reach included files, so the 5x5 image sets rows and cols directly.
+render_piece() { # <output name> <camera> <scad body> [extra -D options]
+  echo "  renders/pieces/$1.png"
+  printf 'include <tracker.scad>\n%s\n' "$3" > _piece.scad
+  openscad $OPTS --render --imgsize=1400,1000 --colorscheme=Tomorrow $4 \
+    --camera="$2" -D 'part="none"' -o "renders/pieces/$1.png" _piece.scad 2>/dev/null
+  rm -f _piece.scad
+}
+GREY='color("#8a9099")'
+FIT="--viewall --autocenter"
+mkdir -p renders/pieces
+echo "Part images"
+render_piece board_left      "0,0,0,40,0,15,0"   "$GREY board_left();"       "$FIT"
+render_piece board_right     "0,0,0,40,0,15,0"   "$GREY board_right();"      "$FIT"
+render_piece board_5x5       "0,0,0,40,0,15,0"   "$GREY board_full();"       "$FIT -D rows=5 -D cols=5"
+render_piece stand           "0,0,0,65,0,40,0"   'color("DimGray") stand();' "$FIT"
+render_piece meeple          "0,0,0,50,0,30,0"   'color("RoyalBlue") meeple3d();' "$FIT"
+render_piece meeple_back     "0,0,0,50,0,30,0"   'color("RoyalBlue") rotate([180,0,0]) meeple3d();' "$FIT"
+render_piece meeple_plate    "0,0,0,55,0,25,0"   'color("DeepPink") meeple_plate(10);' "$FIT"
+render_piece test_coupon     "0,0,0,45,0,20,0"   "$GREY test_coupon();"      "$FIT"
+render_piece joint_closeup   "170,25,0,50,0,25,110" "$GREY { board_left(); translate([12,0,0]) board_right(); }"
+render_piece section_magnets "0,0,0,60,0,15,0"   "$GREY difference(){ test_coupon(); translate([-1,-50,-1]) cube([200,50+pitch_y/2+3,20]); }" "$FIT"
+render_piece logo_board      "40,225,7,50,0,15,140" "$GREY board_left();"
+render_piece logo_stand      "90,0,10,75,0,-10,180" "$GREY stand();"
 echo "Done."
