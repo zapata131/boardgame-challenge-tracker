@@ -58,6 +58,6 @@ render_piece meeple_plate    "0,0,0,55,0,25,0"   'color("DeepPink") meeple_plate
 render_piece test_coupon     "0,0,0,45,0,20,0"   "$GREY test_coupon();"      "$FIT"
 render_piece joint_closeup   "170,25,0,50,0,25,110" "$GREY { board_left(); translate([12,0,0]) board_right(); }"
 render_piece section_magnets "0,0,0,60,0,15,0"   "$GREY difference(){ test_coupon(); translate([-1,-50,-1]) cube([200,50+pitch_y/2+3,20]); }" "$FIT"
-render_piece logo_board      "40,225,7,50,0,15,140" "$GREY board_left();"
+render_piece logo_board      "62,215,7,40,0,0,320" "$GREY board_left();"
 render_piece logo_stand      "90,0,10,75,0,-10,180" "$GREY stand();"
 echo "Done."
