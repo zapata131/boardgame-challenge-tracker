@@ -50,6 +50,13 @@ use_magnets  = true;
 magnet_d     = 6;     // 6 x 2 mm neodymium discs by default
 magnet_h     = 2;
 magnet_fit   = 0.2;   // added to diameter (0.15 = press fit, 0.3 = glue fit)
+// open:     magnet holes open at the pocket floor / meeple base; glue magnets in after printing.
+// embedded: closed pockets for the magnets; pause the print, drop the magnets in, resume.
+magnet_mode  = "open"; // [open, embedded]
+embed_fit    = 0.3;   // added to diameter for embedded magnets, so they drop in freely
+layer_h      = 0.2;   // print layer height; embedded pockets line up with it
+board_cover  = 0.6;   // plastic over embedded board magnets (pocket floor skin)
+meeple_floor = 0.4;   // plastic under embedded meeple magnets (meeple base skin)
 
 /* [Split joint] */
 split_after_col = 4;  // board splits between this column and the next
@@ -155,10 +162,20 @@ module meeple3d() {
                     linear_extrude(top_ch / steps)
                         offset(r = -i * top_ch / steps) meeple2d();
         }
-        if (use_magnets)
+        if (use_magnets && magnet_mode == "embedded")
+            translate([0, 0, meeple_floor])
+                cylinder(d = magnet_d + embed_fit, h = magnet_h + 0.2);
+        else if (use_magnets)
             translate([0, 0, -0.01]) cylinder(d = magnet_d + magnet_fit, h = magnet_h + 0.2);
     }
 }
+
+// Pause heights for embedded magnets: the first layer that closes over the magnet.
+board_pause_z  = floor_z - board_cover + layer_h;
+meeple_pause_z = meeple_floor + magnet_h + 0.2 + layer_h;
+if (use_magnets && magnet_mode == "embedded")
+    echo(str("Embedded magnets: pause the board at ", board_pause_z,
+             " mm and the meeples at ", meeple_pause_z, " mm"));
 
 module meeple_plate(n = 10) {
     per_row = 5;
@@ -178,7 +195,10 @@ module rounded_rect(w, h, r) {
 module pocket() {
     translate([0, 0, floor_z])
         linear_extrude(pocket_depth + 0.01) offset(delta = pocket_clear) meeple2d();
-    if (use_magnets)
+    if (use_magnets && magnet_mode == "embedded")
+        translate([0, 0, floor_z - board_cover - magnet_h - 0.2])
+            cylinder(d = magnet_d + embed_fit, h = magnet_h + 0.2);
+    else if (use_magnets)
         translate([0, 0, floor_z - magnet_h - 0.2])
             cylinder(d = magnet_d + magnet_fit, h = magnet_h + 0.21);
 }
