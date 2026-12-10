@@ -54,9 +54,9 @@ magnet_fit   = 0.2;   // added to diameter (0.15 = press fit, 0.3 = glue fit)
 /* [Split joint] */
 split_after_col = 4;  // board splits between this column and the next
 joint_clear  = 0.15;  // gap in the puzzle-knob joint, per side
-knob_d       = 8;     // puzzle knob head diameter
-knob_neck    = 4.5;   // puzzle knob neck width
-knob_reach   = 8.5;   // how far the knob reaches into the right half
+knob_d       = 7;     // puzzle knob head diameter
+knob_neck    = 4;     // puzzle knob neck width
+knob_reach   = 7;     // how far the knob reaches into the right half (keeps clear of column numbers)
 pin_d        = 2.0;   // alignment pin holes (use 1.75 mm filament as pins)
 pin_len      = 8;     // pin hole depth on each side of the joint
 pin_z        = 2.3;   // pin hole height from the back face
@@ -77,6 +77,11 @@ stand_logo       = true;   // engraved logo on the front of the stand
 stand_logo_h     = 7;
 stand_logo_depth = 0.6;
 
+/* [Column numbers] */
+col_numbers  = true;      // raised 1..cols above each column, same height as the logo
+number_size  = 7;         // text size; digits come out about 5 mm tall
+number_font  = "Liberation Sans:style=Bold";  // bundled with OpenSCAD
+
 $fn = 48;
 $logo = true;   // preview turns this off and draws the logo in its own color
 
@@ -95,6 +100,8 @@ board_logo_w = board_logo_h * logo_aspect;
 logo_cx = board_logo_pos == "right" ? board_w - margin_side - board_logo_w / 2
                                     : margin_side + label_w / 2;
 logo_cy = board_h - margin_tb / 2;
+if (board_logo && col_numbers && board_logo_pos == "right")
+    echo("WARNING: board_logo_pos = \"right\" overlaps the column numbers; set col_numbers = false.");
 
 // Does the whole board fit the MK4S bed (250 x 210, with a little margin)?
 one_piece = max(board_w, board_h) <= 245 && min(board_w, board_h) <= 205;
@@ -194,6 +201,17 @@ module board_full() {
         }
     }
     if (board_logo && $logo) board_logo3d();
+    if (col_numbers && $logo) col_numbers3d();
+}
+
+// Raised column numbers in the top border, centred over each column and level with
+// the logo, so one colour change prints both.
+module col_numbers3d() {
+    for (c = [0 : cols - 1])
+        translate([cell_x(c), logo_cy, board_t - 0.01])
+            linear_extrude(board_logo_raise + 0.01)
+                text(str(c + 1), size = number_size, font = number_font,
+                     halign = "center", valign = "center");
 }
 
 // Logo artwork, centred on the origin, h mm tall.
@@ -320,6 +338,7 @@ module preview() {
         if (one_piece) color("#222") board_full($logo = false);
         else { color("#222") board_left($logo = false); color("#2a2a2a") board_right($logo = false); }
         if (board_logo) color("WhiteSmoke") board_logo3d();
+        if (col_numbers) color("WhiteSmoke") col_numbers3d();
         // whiteboard sheets
         for (r = [0 : rows - 1])
             color("WhiteSmoke") translate([margin_side + label_w / 2, cell_y(r), board_t - label_depth])

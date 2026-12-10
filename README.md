@@ -12,7 +12,8 @@
 This project is a 3D-printable display board for a board game challenge. You write the
 game names on small whiteboard strips that sit in recesses on the board. You track each
 play with a magnetic *meeple*, the small person-shaped piece used in many board games.
-The La Matatena logo is raised on the top border of the board and engraved on the front
+The La Matatena logo and a number above each column are raised on the top border of the
+board, so you can print them in a second color. The logo is also engraved on the front
 of the stand.
 
 The project has two versions, both sized for a Prusa MK4S printer (250 × 210 mm bed).
@@ -71,7 +72,7 @@ The `stl/10x10` folder contains the following parts:
 
 | File | Part | Size (mm) | Quantity | Approximate PLA |
 | --- | --- | --- | --- | --- |
-| `board_left.stl` | Name labels and columns 1 to 4 | 238 × 172 × 7 | 1 | 110-130 g |
+| `board_left.stl` | Name labels and columns 1 to 4 | 238 × 171 × 7 | 1 | 110-130 g |
 | `board_right.stl` | Columns 5 to 10 | 238 × 142 × 7 | 1 | 95-115 g |
 | `stand.stl` | Stand that holds the board at a 12° lean | 180 × 58 × 36 | 1 | 60-80 g |
 | `meeple_plate_x10.stl` | 10 meeples | 96 × 36 × 6 | 10, one per color | 10 g each |
@@ -90,9 +91,9 @@ The following images show each part:
 
 <table>
 <tr>
-<td><img src="renders/pieces/board_left.png" width="260" alt="Left half of the 10x10 board, with the raised logo above 10 label recesses, four columns of meeple pockets, and two puzzle knobs on the right edge."><br><code>10x10/board_left</code></td>
-<td><img src="renders/pieces/board_right.png" width="260" alt="Right half of the 10x10 board, with six columns of meeple pockets and two knob sockets on the left edge."><br><code>10x10/board_right</code></td>
-<td><img src="renders/pieces/board_5x5.png" width="260" alt="The one-piece 5x5 board, with the raised logo above five label recesses and a five-by-five grid of meeple pockets."><br><code>5x5/board</code></td>
+<td><img src="renders/pieces/board_left.png" width="260" alt="Left half of the 10x10 board, with the raised logo above 10 label recesses, raised numbers 1 to 4 above four columns of meeple pockets, and two puzzle knobs on the right edge."><br><code>10x10/board_left</code></td>
+<td><img src="renders/pieces/board_right.png" width="260" alt="Right half of the 10x10 board, with raised numbers 5 to 10 above six columns of meeple pockets and two knob sockets on the left edge."><br><code>10x10/board_right</code></td>
+<td><img src="renders/pieces/board_5x5.png" width="260" alt="The one-piece 5x5 board, with the raised logo above five label recesses and raised numbers 1 to 5 above a five-by-five grid of meeple pockets."><br><code>5x5/board</code></td>
 </tr>
 <tr>
 <td><img src="renders/pieces/meeple.png" width="260" alt="Top of a meeple, showing the stepped rounded edge."><br><code>meeple</code> (top)</td>
@@ -100,7 +101,7 @@ The following images show each part:
 <td><img src="renders/pieces/stand.png" width="260" alt="The stand: a long base with a front lip, an angled slot, a sloped back support, and the logo engraved on the front."><br><code>stand</code></td>
 </tr>
 <tr>
-<td><img src="renders/pieces/logo_board.png" width="260" alt="Close-up of the La Matatena logo raised on the top border of the board, above the first label recess."><br>Logo on the board</td>
+<td><img src="renders/pieces/logo_board.png" width="260" alt="Close-up of the top border of the board, with the raised La Matatena logo above the name column and raised numbers 1 to 3 above the first columns."><br>Logo and numbers on the board</td>
 <td><img src="renders/pieces/logo_stand.png" width="260" alt="Close-up of the La Matatena logo engraved on the front face of the stand."><br>Logo on the stand</td>
 <td><img src="renders/pieces/test_coupon.png" width="260" alt="The test coupon, with part of a label recess and two meeple pockets."><br><code>test_coupon</code></td>
 </tr>
@@ -167,19 +168,52 @@ The following table lists the settings for the boards and the test coupon:
 | Ironing (optional) | On, **All top surfaces** | Smooths the label floors so the strips stick better. Adds noticeable print time. |
 
 > [!TIP]
-> To give the pockets a contrasting floor, like in the reference photo, add a color
-> change at 4.2 mm in the PrusaSlicer layer slider. The printer pauses so that you can
-> swap filament. Everything up to the pocket floors prints in the first color (for
-> example, white), and everything above prints in the second color (for example, black).
-
-> [!TIP]
-> To print the board logo in a contrasting color, add a color change at 7.2 mm. The logo
-> stands 0.6 mm above the face, so its three layers print in the new color. You can use
-> this color change together with the 4.2 mm color change for the pocket floors.
+> For a contrasting floor in each empty pocket, like in the reference photo, see
+> [Print the logo and numbers in a second color](#print-the-logo-and-numbers-in-a-second-color).
 
 Before you print a board, wash the print sheet with warm water and dish soap. Large flat
 parts are the most sensitive to fingerprints on the sheet. A textured sheet gives the
 back of the board a textured finish, and a smooth sheet gives it a glossy finish.
+
+### Print the logo and numbers in a second color
+
+The logo and the column numbers are the only parts of the board that stand above the
+face. The face is 7.0 mm high, and the logo and numbers add three 0.2 mm layers on top.
+If you change filament after the face is done, the whole board prints in one color, and
+the logo and numbers print in another color. For example, you can print a black board
+with a white logo and white numbers.
+
+A single-nozzle printer like the MK4S changes color with a pause: the printer stops,
+you swap the filament, and the print continues. You don't need a multi-material unit.
+
+To add the color change, follow these steps for each board file. For the 10x10 version,
+do this for both `board_left.stl` and `board_right.stl`.
+
+1.  Load the filament for the board color in the printer.
+2.  In PrusaSlicer, open the board file and apply the
+    [board settings](#boards-and-test-coupon).
+3.  Click **Slice now**. PrusaSlicer opens the **Preview** tab, with a vertical layer
+    slider on the right side.
+4.  Drag the top handle of the slider down to the layer at **7.20** mm. At this layer,
+    the preview shows only the logo and numbers.
+5.  Click the plus icon next to the handle to add a color change. The layers from 7.20 mm
+    upward change color in the preview.
+6.  Click **Export G-code**, and then start the print.
+7.  When the printer reaches 7.20 mm, it pauses and asks you to change the filament.
+    Follow the prompts on the printer screen to unload the board color and load the
+    color for the logo and numbers.
+
+The printer then finishes the last three layers in the new color. To reuse the color
+change later, save the PrusaSlicer project as a 3MF file.
+
+> [!NOTE]
+> The board logo is the only raised logo. The stand logo is engraved, so it prints in the
+> stand color. To make it stand out, fill the engraving with a paint marker.
+
+To also give the pocket floors a contrasting color, add a second color change at
+**4.20** mm, the first layer above the pocket floors. With both color changes, you
+swap filament twice: for example, white pocket floors, a black face, and white logo and
+numbers.
 
 ### Stand
 
@@ -367,13 +401,15 @@ values in the **Customizer** panel. For example, a 7x7 board uses `rows = 7` and
 | Stand angle | `stand_tilt` |
 | Board logo on or off | `board_logo` |
 | Board logo size | `board_logo_h`. The width follows from `logo_aspect`. |
-| Board logo position | `board_logo_pos`: `labels` (above the name column) or `right` (above the last columns) |
+| Board logo position | `board_logo_pos`: `labels` (above the name column) or `right` (above the last columns). The `right` position overlaps the column numbers, so also set `col_numbers = false`. |
 | Stand logo on or off, and its size | `stand_logo`, `stand_logo_h` |
 | A different logo | Save it as an SVG file in the `assets` folder. Set `logo_file` to its path and `logo_aspect` to its width divided by its height. |
+| Column numbers on or off | `col_numbers` |
+| Column number size and font | `number_size`, `number_font`. The default font, Liberation Sans Bold, comes with OpenSCAD. |
 
 > [!WARNING]
 > A one-piece board can be at most about 245 × 205 mm. A larger board must be split into
-> halves, and each half, including the 8.5 mm knobs, can be at most about 205 mm wide and
+> halves, and each half, including the 7 mm knobs, can be at most about 205 mm wide and
 > 245 mm tall. Grids up to 7 columns by 8 rows print in one piece.
 
 #### Choose the label recess depth
@@ -399,9 +435,10 @@ The following table lists the key dimensions of the design:
 | Magnet hole, board and meeple | 6.2 mm diameter, 2.2 mm deep |
 | Name recess | 60 × 18 × 1.0 mm, one for each row |
 | Meeple | 16 × 16 × 6 mm, with a 0.8 mm stepped rounding on top and a 0.3 mm bottom chamfer |
-| 10x10 seam | Between columns 4 and 5. Two puzzle knobs in the top and bottom borders (8 mm head, 4.5 mm neck, 0.15 mm clearance), plus three 2 mm pin holes for filament pins. |
+| 10x10 seam | Between columns 4 and 5. Two puzzle knobs in the top and bottom borders (7 mm head, 4 mm neck, 0.15 mm clearance), plus three 2 mm pin holes for filament pins. |
 | Stand | 7.6 mm slot, 12° lean, front lip covers the bottom 10 mm of the board. 180 mm long for the 10x10 and 140 mm long for the 5x5. |
 | Board logo | 8 mm tall and 52 mm wide, raised 0.6 mm, centered in the top border above the name column |
+| Column numbers | Liberation Sans Bold, about 5 mm tall, raised 0.6 mm, centered above each column in the top border |
 | Stand logo | 7 mm tall and 46 mm wide, engraved 0.6 mm deep, centered on the front face |
 
 The project folder has the following structure:
