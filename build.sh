@@ -19,35 +19,34 @@ EMB='-D magnet_mode="embedded"'
 mkdir -p stl/common stl/10x10 stl/5x5 renders
 mkdir -p stl/common/embedded-magnets stl/10x10/embedded-magnets stl/5x5/embedded-magnets
 
-echo "Shared parts"
-export_part 10x10 meeple       stl/common/meeple.stl
-export_part 10x10 test_coupon  stl/common/test_coupon.stl
+# Every board that carries the header (10x10 left half, 5x5 board) comes in
+# 2 number options x 3 header options:
+#   NAME[_no_numbers][_text|_no_logo].stl
+export_header_boards() { # <preset> <part> <folder> <base name> [extra -D options]
+  for nums in yes no; do
+    if [ "$nums" = yes ]; then n_sfx=""; n_opt=""; else n_sfx="_no_numbers"; n_opt="$PLAIN"; fi
+    export_part "$1" "$2" "$3/$4${n_sfx}.stl"         "$5 $n_opt"
+    export_part "$1" "$2" "$3/$4${n_sfx}_text.stl"    "$5 $n_opt -D board_header=\"text\""
+    export_part "$1" "$2" "$3/$4${n_sfx}_no_logo.stl" "$5 $n_opt -D board_header=\"none\""
+  done
+}
 
-echo "10x10 board"
-export_part 10x10 board_left   stl/10x10/board_left.stl
-export_part 10x10 board_right  stl/10x10/board_right.stl
-export_part 10x10 board_left   stl/10x10/board_left_no_numbers.stl  "$PLAIN"
-export_part 10x10 board_right  stl/10x10/board_right_no_numbers.stl "$PLAIN"
-export_part 10x10 stand        stl/10x10/stand.stl
-export_part 10x10 meeple_plate stl/10x10/meeple_plate_x10.stl
+for mode in open embedded; do
+  if [ "$mode" = open ]; then sub=""; m_opt=""; else sub="/embedded-magnets"; m_opt="$EMB"; fi
+  echo "Magnets: $mode"
+  export_part 10x10 meeple       "stl/common$sub/meeple.stl"      "$m_opt"
+  export_part 10x10 test_coupon  "stl/common$sub/test_coupon.stl" "$m_opt"
+  export_header_boards 10x10 board_left "stl/10x10$sub" board_left "$m_opt"
+  export_part 10x10 board_right  "stl/10x10$sub/board_right.stl"            "$m_opt"
+  export_part 10x10 board_right  "stl/10x10$sub/board_right_no_numbers.stl" "$m_opt $PLAIN"
+  export_part 10x10 meeple_plate "stl/10x10$sub/meeple_plate_x10.stl"       "$m_opt"
+  export_header_boards 5x5 board "stl/5x5$sub" board "$m_opt"
+  export_part 5x5 meeple_plate   "stl/5x5$sub/meeple_plate_x5.stl"          "$m_opt"
+done
 
-echo "5x5 board"
-export_part 5x5 board          stl/5x5/board.stl
-export_part 5x5 board          stl/5x5/board_no_numbers.stl "$PLAIN"
-export_part 5x5 stand          stl/5x5/stand.stl
-export_part 5x5 meeple_plate   stl/5x5/meeple_plate_x5.stl
-
-echo "Embedded-magnet variants (pause the print to insert magnets)"
-export_part 10x10 meeple       stl/common/embedded-magnets/meeple.stl                "$EMB"
-export_part 10x10 test_coupon  stl/common/embedded-magnets/test_coupon.stl           "$EMB"
-export_part 10x10 board_left   stl/10x10/embedded-magnets/board_left.stl             "$EMB"
-export_part 10x10 board_right  stl/10x10/embedded-magnets/board_right.stl            "$EMB"
-export_part 10x10 board_left   stl/10x10/embedded-magnets/board_left_no_numbers.stl  "$EMB $PLAIN"
-export_part 10x10 board_right  stl/10x10/embedded-magnets/board_right_no_numbers.stl "$EMB $PLAIN"
-export_part 10x10 meeple_plate stl/10x10/embedded-magnets/meeple_plate_x10.stl       "$EMB"
-export_part 5x5 board          stl/5x5/embedded-magnets/board.stl                    "$EMB"
-export_part 5x5 board          stl/5x5/embedded-magnets/board_no_numbers.stl         "$EMB $PLAIN"
-export_part 5x5 meeple_plate   stl/5x5/embedded-magnets/meeple_plate_x5.stl          "$EMB"
+echo "Stands"
+export_part 10x10 stand stl/10x10/stand.stl
+export_part 5x5   stand stl/5x5/stand.stl
 
 echo "Previews"
 openscad $OPTS $IMG --camera=0,0,0,80,0,-20,0 -p tracker.json -P 10x10 -D 'part="preview"' -o renders/preview.png     "$SCAD" 2>/dev/null
@@ -60,7 +59,7 @@ openscad $OPTS $IMG --camera=0,0,0,80,0,-20,0 -p tracker.json -P 5x5   -D 'part=
 render_piece() { # <output name> <camera> <scad body> [extra -D options]
   echo "  renders/pieces/$1.png"
   printf 'include <tracker.scad>\n%s\n' "$3" > _piece.scad
-  openscad $OPTS --render --imgsize=1400,1000 --colorscheme=Tomorrow $4 \
+  openscad $OPTS --render --imgsize=${SIZE:-1400,1000} --colorscheme=Tomorrow $4 \
     --camera="$2" -D 'part="none"' -o "renders/pieces/$1.png" _piece.scad 2>/dev/null
   rm -f _piece.scad
 }
@@ -81,4 +80,10 @@ render_piece section_magnets "0,0,0,60,0,15,0"   "$GREY difference(){ test_coupo
 render_piece section_embedded "0,0,0,60,0,15,0"  "$GREY difference(){ test_coupon(); translate([-1,-50,-1]) cube([200,50+pitch_y/2+3,20]); } color(\"RoyalBlue\") translate([90,6,0]) difference(){ meeple3d(); translate([-20,-40,-1]) cube([40,40,20]); }" "$FIT -D magnet_mode=\"embedded\""
 render_piece logo_board      "62,215,7,40,0,0,320" "$GREY board_left();"
 render_piece logo_stand      "90,0,10,75,0,-10,180" "$GREY stand();"
+# Top border of the board with each header option, in two colors.
+SIZE=1400,500
+HEADER='color("#333") board_left($logo=false); if (board_header != "none") color("WhiteSmoke") board_logo3d(); if (col_numbers) color("WhiteSmoke") col_numbers3d();'
+render_piece header_logo     "55,226,7,0,0,0,110" "$HEADER" "--projection=o"
+render_piece header_text     "55,226,7,0,0,0,110" "$HEADER" "--projection=o -D board_header=\"text\""
+render_piece header_none     "55,226,7,0,0,0,110" "$HEADER" "--projection=o -D board_header=\"none\""
 echo "Done."

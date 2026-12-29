@@ -73,11 +73,18 @@ stand_slot_clear = 0.6;
 /* [Logo] */
 logo_file        = "assets/lamatatena.svg";
 logo_aspect      = 6.513;  // width / height of the logo artwork
-board_logo       = true;   // raised logo in the top border
-board_logo_h     = 8;      // logo height on the board
-board_logo_raise = 0.6;    // how far the logo stands out from the face
+// What goes in the top border above the name column:
+//   logo: the La Matatena logo artwork
+//   text: the name in a plain bold font (easier to read on a print)
+//   none: nothing
+board_header     = "logo";   // [logo, text, none]
+board_logo_h     = 11;       // logo height on the board (the border is 14 mm)
+board_text       = "LA MATATENA";
+board_text_w     = 68;       // text width; the height follows from the text
+board_text_font  = "Liberation Sans:style=Bold";  // bundled with OpenSCAD
+board_logo_raise = 0.6;      // how far the logo, text, and numbers stand out from the face
 board_logo_pos   = "labels"; // [labels: above the name column, right: above the last columns]
-stand_logo       = true;   // engraved logo on the front of the stand
+stand_logo       = true;     // engraved logo on the front of the stand
 stand_logo_h     = 7;
 stand_logo_depth = 0.6;
 
@@ -99,13 +106,15 @@ floor_z  = board_t - pocket_depth;
 function cell_x(c) = grid_x0 + (c + 0.5) * pitch_x;
 function cell_y(r) = margin_tb + (r + 0.5) * pitch_y;
 
-// Centre of the board logo: in the top border, above the name labels or the grid.
-board_logo_w = board_logo_h * logo_aspect;
-logo_cx = board_logo_pos == "right" ? board_w - margin_side - board_logo_w / 2
+// Centre of the board header: in the top border, above the name labels or the grid.
+board_header_w = board_header == "text" ? board_text_w : board_logo_h * logo_aspect;
+logo_cx = board_logo_pos == "right" ? board_w - margin_side - board_header_w / 2
                                     : margin_side + label_w / 2;
 logo_cy = board_h - margin_tb / 2;
-if (board_logo && col_numbers && board_logo_pos == "right")
+if (board_header != "none" && col_numbers && board_logo_pos == "right")
     echo("WARNING: board_logo_pos = \"right\" overlaps the column numbers; set col_numbers = false.");
+if (board_header != "none" && col_numbers && logo_cx + board_header_w / 2 > cell_x(0) - 5)
+    echo("WARNING: the board header reaches the first column number; make it smaller.");
 
 // Does the whole board fit the MK4S bed (250 x 210, with a little margin)?
 one_piece = max(board_w, board_h) <= 245 && min(board_w, board_h) <= 205;
@@ -217,7 +226,7 @@ module board_full() {
                 translate([cell_x(c), cell_y(r), 0]) pocket();
         }
     }
-    if (board_logo && $logo) board_logo3d();
+    if (board_header != "none" && $logo) board_logo3d();
     if (col_numbers && $logo) col_numbers3d();
 }
 
@@ -237,9 +246,18 @@ module logo2d(h) {
         resize([h * logo_aspect, h]) import(logo_file);
 }
 
+module board_header2d() {
+    if (board_header == "text")
+        resize([board_text_w, 0], auto = true)
+            text(board_text, size = 10, font = board_text_font,
+                 halign = "center", valign = "center");
+    else if (board_header == "logo")
+        logo2d(board_logo_h);
+}
+
 module board_logo3d() {
     translate([logo_cx, logo_cy, board_t - 0.01])
-        linear_extrude(board_logo_raise + 0.01) logo2d(board_logo_h);
+        linear_extrude(board_logo_raise + 0.01) board_header2d();
 }
 
 // Puzzle knobs sit in the top and bottom borders, clear of the pockets.
@@ -342,7 +360,7 @@ module preview() {
     translate([0, 12 + 0.3, 4]) rotate([90 - tilt, 0, 0]) translate([0, 0, -board_t]) {
         if (one_piece) color("#222") board_full($logo = false);
         else { color("#222") board_left($logo = false); color("#2a2a2a") board_right($logo = false); }
-        if (board_logo) color("WhiteSmoke") board_logo3d();
+        if (board_header != "none") color("WhiteSmoke") board_logo3d();
         if (col_numbers) color("WhiteSmoke") col_numbers3d();
         // whiteboard sheets
         for (r = [0 : rows - 1])
