@@ -12,8 +12,9 @@
 This project is a 3D-printable display board for a board game challenge. You write the
 game names on small whiteboard strips that sit in recesses on the board. You track each
 play with a magnetic *meeple*, the small person-shaped piece used in many board games.
-The La Matatena logo and a number above each column are raised on the top border of the
-board, so you can print them in a second color. The logo is also engraved on the front
+The La Matatena logo (or the name in plain text) and a number above each column are
+raised on the top border of the board, so you can print them in a second color. The logo
+is also engraved on the front
 of the stand.
 
 The project has two versions, both sized for a Prusa MK4S printer (250 × 210 mm bed).
@@ -57,14 +58,47 @@ The ready-to-print STL files are in the `stl` folder, grouped by version. The fi
 weights in the following tables are estimates from the model volume. PrusaSlicer shows
 the exact weight and print time after you slice a part.
 
-Each board comes in two variants: with raised column numbers, and without them. Both
-variants have the raised logo. Pick one variant per board, and use the same variant for
-both halves of the 10x10 board.
+### Board variants
+
+The boards that carry the top-left header come in six variants, from two choices:
+
+* **Column numbers:** with raised numbers above the columns, or without them.
+* **Header:** the La Matatena logo, the name `LA MATATENA` in a plain bold font, or
+  nothing. The plain text is easier to read on a print than the logo artwork, which has
+  fine details.
+
+The header sits on `board_left` for the 10x10 version and on `board` for the 5x5
+version. `board_right` has no header, so it comes only with and without numbers. Use the
+same number option for both halves of the 10x10 board.
+
+The following images show the three header options on the top border:
 
 <table>
 <tr>
-<td><img src="renders/preview.png" width="420" alt="The 10x10 board with raised numbers 1 to 10 above the columns."><br>With numbers: <code>board_left.stl</code>, <code>board_right.stl</code>, <code>board.stl</code></td>
-<td><img src="renders/preview_no_numbers.png" width="420" alt="The 10x10 board with a plain top border above the columns, and the logo above the name column."><br>Without numbers: <code>board_left_no_numbers.stl</code>, <code>board_right_no_numbers.stl</code>, <code>board_no_numbers.stl</code></td>
+<td><img src="renders/pieces/header_logo.png" width="280" alt="Top-left border of the board with the raised La Matatena logo, 11 mm tall, and the numbers 1 and 2."><br>Logo</td>
+<td><img src="renders/pieces/header_text.png" width="280" alt="Top-left border of the board with the words LA MATATENA in a plain bold font, and the numbers 1 and 2."><br>Text</td>
+<td><img src="renders/pieces/header_none.png" width="280" alt="Top-left border of the board with no header, and the numbers 1 and 2."><br>No header</td>
+</tr>
+</table>
+
+The file name tells you the variant. The following table lists the suffixes, which you
+add to `board_left` or `board`:
+
+| Header | With numbers | Without numbers |
+| --- | --- | --- |
+| Logo | `board_left.stl` | `board_left_no_numbers.stl` |
+| Text | `board_left_text.stl` | `board_left_no_numbers_text.stl` |
+| None | `board_left_no_logo.stl` | `board_left_no_numbers_no_logo.stl` |
+
+For example, the 5x5 board with text and no numbers is `board_no_numbers_text.stl`.
+The stand always has the engraved logo.
+
+The following images compare the 10x10 board with and without numbers:
+
+<table>
+<tr>
+<td><img src="renders/preview.png" width="420" alt="The 10x10 board with raised numbers 1 to 10 above the columns."><br>With numbers</td>
+<td><img src="renders/preview_no_numbers.png" width="420" alt="The 10x10 board with a plain top border above the columns, and the logo above the name column."><br>Without numbers</td>
 </tr>
 </table>
 
@@ -83,9 +117,8 @@ The `stl/10x10` folder contains the following parts:
 
 | File | Part | Size (mm) | Quantity | Approximate PLA |
 | --- | --- | --- | --- | --- |
-| `board_left.stl` | Name labels and columns 1 to 4, with column numbers | 238 × 171 × 7 | 1 | 110-130 g |
+| `board_left*.stl` | Name labels and columns 1 to 4. Six variants: see [Board variants](#board-variants). | 238 × 171 × 7 | 1 | 110-130 g |
 | `board_right.stl` | Columns 5 to 10, with column numbers | 238 × 142 × 7 | 1 | 95-115 g |
-| `board_left_no_numbers.stl` | Name labels and columns 1 to 4, without column numbers | 238 × 171 × 7 | 1 | 110-130 g |
 | `board_right_no_numbers.stl` | Columns 5 to 10, without column numbers | 238 × 142 × 7 | 1 | 95-115 g |
 | `stand.stl` | Stand that holds the board at a 12° lean | 180 × 58 × 36 | 1 | 60-80 g |
 | `meeple_plate_x10.stl` | 10 meeples | 96 × 36 × 6 | 10, one per color | 10 g each |
@@ -96,8 +129,7 @@ The `stl/5x5` folder contains the following parts:
 
 | File | Part | Size (mm) | Quantity | Approximate PLA |
 | --- | --- | --- | --- | --- |
-| `board.stl` | Whole board with five name labels and a 5 × 5 grid, with column numbers | 196 × 133 × 7 | 1 | 70-90 g |
-| `board_no_numbers.stl` | Whole board with five name labels and a 5 × 5 grid, without column numbers | 196 × 133 × 7 | 1 | 70-90 g |
+| `board*.stl` | Whole board with five name labels and a 5 × 5 grid. Six variants: see [Board variants](#board-variants). | 196 × 133 × 7 | 1 | 70-90 g |
 | `stand.stl` | Stand that holds the board at a 12° lean | 140 × 58 × 36 | 1 | 50-65 g |
 | `meeple_plate_x5.stl` | 5 meeples | 96 × 16 × 6 | 5, one per color | 5 g each |
 
@@ -234,10 +266,10 @@ To add the color change, follow these steps for each board file. For the 10x10 v
 do this for both `board_left.stl` and `board_right.stl`.
 
 > [!NOTE]
-> On the boards without numbers, only the logo stands above the face. The color change
-> works the same way on `board_left_no_numbers.stl` and `board_no_numbers.stl`.
-> `board_right_no_numbers.stl` has no raised details, so it prints entirely in the board
-> color, with no color change.
+> The color change works the same way on every board variant that has a raised header
+> or raised numbers. A board with no header and no numbers, and
+> `board_right_no_numbers.stl`, have no raised details, so they print entirely in the
+> board color, with no color change.
 
 1.  Load the filament for the board color in the printer.
 2.  In PrusaSlicer, open the board file and apply the
@@ -526,8 +558,9 @@ values in the **Customizer** panel. For example, a 7x7 board uses `rows = 7` and
 | Plastic over embedded magnets | `board_cover` (default 0.6 mm) and `meeple_floor` (default 0.4 mm). Keep them multiples of `layer_h`. |
 | Magnet size, for example 5 × 3 mm | `magnet_d`, `magnet_h` |
 | Stand angle | `stand_tilt` |
-| Board logo on or off | `board_logo` |
-| Board logo size | `board_logo_h`. The width follows from `logo_aspect`. |
+| Board header | `board_header`: `logo`, `text`, or `none` |
+| Board logo size | `board_logo_h` (default 11 mm). The width follows from `logo_aspect`. |
+| Board text, its width, and its font | `board_text` (default `LA MATATENA`), `board_text_w` (default 68 mm), `board_text_font`. The height follows from the text and the width. |
 | Board logo position | `board_logo_pos`: `labels` (above the name column) or `right` (above the last columns). The `right` position overlaps the column numbers, so also set `col_numbers = false`. |
 | Stand logo on or off, and its size | `stand_logo`, `stand_logo_h` |
 | A different logo | Save it as an SVG file in the `assets` folder. Set `logo_file` to its path and `logo_aspect` to its width divided by its height. |
@@ -565,7 +598,8 @@ The following table lists the key dimensions of the design:
 | Meeple | 16 × 16 × 6 mm, with a 0.8 mm stepped rounding on top and a 0.3 mm bottom chamfer |
 | 10x10 seam | Between columns 4 and 5. Two puzzle knobs in the top and bottom borders (7 mm head, 4 mm neck, 0.15 mm clearance). The halves join from above, like jigsaw pieces, and are glued face up. |
 | Stand | 7.6 mm slot, 12° lean, front lip covers the bottom 10 mm of the board. 180 mm long for the 10x10 and 140 mm long for the 5x5. |
-| Board logo | 8 mm tall and 52 mm wide, raised 0.6 mm, centered in the top border above the name column |
+| Board logo | 11 mm tall and 72 mm wide, raised 0.6 mm, centered in the top border above the name column |
+| Board text | `LA MATATENA` in Liberation Sans Bold, 68 mm wide and about 7 mm tall, raised 0.6 mm, in the same position as the logo |
 | Column numbers | Liberation Sans Bold, about 5 mm tall, raised 0.6 mm, centered above each column in the top border |
 | Stand logo | 7 mm tall and 46 mm wide, engraved 0.6 mm deep, centered on the front face |
 
