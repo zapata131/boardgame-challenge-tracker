@@ -12,7 +12,8 @@
 This project is a 3D-printable display board for a board game challenge. You write the
 game names on small whiteboard strips that sit in recesses on the board. You track each
 play with a magnetic *meeple*, the small person-shaped piece used in many board games.
-The La Matatena logo (or the name in plain text) and a number above each column are
+The La Matatena logo (or just the matatena, the jack symbol) and a number above each
+column are
 raised on the top border of the board, so you can print them in a second color. The logo
 is also engraved on the front
 of the stand.
@@ -63,8 +64,9 @@ the exact weight and print time after you slice a part.
 The boards that carry the top-left header come in six variants, from two choices:
 
 * **Column numbers:** with raised numbers above the columns, or without them.
-* **Header:** the La Matatena logo, the name `LA MATATENA` in a plain bold font, or
-  nothing. The plain text is easier to read on a print than the logo artwork, which has
+* **Header:** the full La Matatena logo, only the matatena (the jack symbol from the
+  logo), or nothing. Both come from the original vector artwork. The matatena alone has
+  bold, simple shapes, so it reads clearly even at a small size.
   fine details.
 
 The header sits on `board_left` for the 10x10 version and on `board` for the 5x5
@@ -76,7 +78,7 @@ The following images show the three header options on the top border:
 <table>
 <tr>
 <td><img src="renders/pieces/header_logo.png" width="280" alt="Top-left border of the board with the raised La Matatena logo, 11 mm tall, and the numbers 1 and 2."><br>Logo</td>
-<td><img src="renders/pieces/header_text.png" width="280" alt="Top-left border of the board with the words LA MATATENA in a plain bold font, and the numbers 1 and 2."><br>Text</td>
+<td><img src="renders/pieces/header_icon.png" width="280" alt="Top-left border of the board with only the raised matatena jack symbol, 12 mm tall, and the numbers 1 and 2."><br>Matatena only</td>
 <td><img src="renders/pieces/header_none.png" width="280" alt="Top-left border of the board with no header, and the numbers 1 and 2."><br>No header</td>
 </tr>
 </table>
@@ -87,10 +89,11 @@ add to `board_left` or `board`:
 | Header | With numbers | Without numbers |
 | --- | --- | --- |
 | Logo | `board_left.stl` | `board_left_no_numbers.stl` |
-| Text | `board_left_text.stl` | `board_left_no_numbers_text.stl` |
+| Matatena only | `board_left_icon.stl` | `board_left_no_numbers_icon.stl` |
 | None | `board_left_no_logo.stl` | `board_left_no_numbers_no_logo.stl` |
 
-For example, the 5x5 board with text and no numbers is `board_no_numbers_text.stl`.
+For example, the 5x5 board with only the matatena and no numbers is
+`board_no_numbers_icon.stl`.
 The stand always has the engraved logo.
 
 The following images compare the 10x10 board with and without numbers:
@@ -558,9 +561,10 @@ values in the **Customizer** panel. For example, a 7x7 board uses `rows = 7` and
 | Plastic over embedded magnets | `board_cover` (default 0.6 mm) and `meeple_floor` (default 0.4 mm). Keep them multiples of `layer_h`. |
 | Magnet size, for example 5 × 3 mm | `magnet_d`, `magnet_h` |
 | Stand angle | `stand_tilt` |
-| Board header | `board_header`: `logo`, `text`, or `none` |
+| Board header | `board_header`: `logo`, `icon` (the matatena only), `text`, or `none` |
 | Board logo size | `board_logo_h` (default 11 mm). The width follows from `logo_aspect`. |
-| Board text, its width, and its font | `board_text` (default `LA MATATENA`), `board_text_w` (default 68 mm), `board_text_font`. The height follows from the text and the width. |
+| Board matatena size | `board_icon_h` (default 12 mm) |
+| Board text, its width, and its font | `board_text` (default `LA MATATENA`), `board_text_w` (default 68 mm), `board_text_font`. Used only when `board_header` is `text`. The height follows from the text and the width. |
 | Board logo position | `board_logo_pos`: `labels` (above the name column) or `right` (above the last columns). The `right` position overlaps the column numbers, so also set `col_numbers = false`. |
 | Stand logo on or off, and its size | `stand_logo`, `stand_logo_h` |
 | A different logo | Save it as an SVG file in the `assets` folder. Set `logo_file` to its path and `logo_aspect` to its width divided by its height. |
@@ -598,10 +602,10 @@ The following table lists the key dimensions of the design:
 | Meeple | 16 × 16 × 6 mm, with a 0.8 mm stepped rounding on top and a 0.3 mm bottom chamfer |
 | 10x10 seam | Between columns 4 and 5. Two puzzle knobs in the top and bottom borders (7 mm head, 4 mm neck, 0.15 mm clearance). The halves join from above, like jigsaw pieces, and are glued face up. |
 | Stand | 7.6 mm slot, 12° lean, front lip covers the bottom 10 mm of the board. 180 mm long for the 10x10 and 140 mm long for the 5x5. |
-| Board logo | 11 mm tall and 72 mm wide, raised 0.6 mm, centered in the top border above the name column |
-| Board text | `LA MATATENA` in Liberation Sans Bold, 68 mm wide and about 7 mm tall, raised 0.6 mm, in the same position as the logo |
+| Board logo | 11 mm tall and 71 mm wide, raised 0.6 mm, centered in the top border above the name column |
+| Board matatena | The jack symbol from the logo, 12 mm tall and 12 mm wide, raised 0.6 mm, in the same position as the logo |
 | Column numbers | Liberation Sans Bold, about 5 mm tall, raised 0.6 mm, centered above each column in the top border |
-| Stand logo | 7 mm tall and 46 mm wide, engraved 0.6 mm deep, centered on the front face |
+| Stand logo | 7 mm tall and 45 mm wide, engraved 0.6 mm deep, centered on the front face |
 
 The project folder has the following structure:
 
@@ -611,7 +615,7 @@ boardgame-challenge-tracker/
 ├── CONTRIBUTING.md      Branching and merge workflow
 ├── tracker.scad         Editable OpenSCAD source
 ├── tracker.json         10x10 and 5x5 presets
-├── assets/              La Matatena logo: original PNG and traced SVG
+├── assets/              Vector SVGs of the La Matatena logo and the matatena symbol
 ├── build.sh             Script that rebuilds all STL files and previews
 ├── stl/
 │   ├── common/          test_coupon, meeple

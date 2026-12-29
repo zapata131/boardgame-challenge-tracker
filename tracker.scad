@@ -72,13 +72,17 @@ stand_slot_clear = 0.6;
 
 /* [Logo] */
 logo_file        = "assets/lamatatena.svg";
-logo_aspect      = 6.513;  // width / height of the logo artwork
+logo_aspect      = 6.429;  // width / height of the logo artwork
+icon_file        = "assets/matatena_icon.svg";
+icon_aspect      = 1.010;  // width / height of the matatena (jack) icon
 // What goes in the top border above the name column:
-//   logo: the La Matatena logo artwork
-//   text: the name in a plain bold font (easier to read on a print)
+//   logo: the La Matatena logo artwork (name and matatena)
+//   icon: only the matatena, the jack symbol from the logo
+//   text: a word in a plain bold font (board_text)
 //   none: nothing
-board_header     = "logo";   // [logo, text, none]
+board_header     = "logo";   // [logo, icon, text, none]
 board_logo_h     = 11;       // logo height on the board (the border is 14 mm)
+board_icon_h     = 12;       // icon height on the board
 board_text       = "LA MATATENA";
 board_text_w     = 68;       // text width; the height follows from the text
 board_text_font  = "Liberation Sans:style=Bold";  // bundled with OpenSCAD
@@ -107,7 +111,9 @@ function cell_x(c) = grid_x0 + (c + 0.5) * pitch_x;
 function cell_y(r) = margin_tb + (r + 0.5) * pitch_y;
 
 // Centre of the board header: in the top border, above the name labels or the grid.
-board_header_w = board_header == "text" ? board_text_w : board_logo_h * logo_aspect;
+board_header_w = board_header == "text" ? board_text_w
+               : board_header == "icon" ? board_icon_h * icon_aspect
+               : board_logo_h * logo_aspect;
 logo_cx = board_logo_pos == "right" ? board_w - margin_side - board_header_w / 2
                                     : margin_side + label_w / 2;
 logo_cy = board_h - margin_tb / 2;
@@ -251,6 +257,9 @@ module board_header2d() {
         resize([board_text_w, 0], auto = true)
             text(board_text, size = 10, font = board_text_font,
                  halign = "center", valign = "center");
+    else if (board_header == "icon")
+        translate([-board_icon_h * icon_aspect / 2, -board_icon_h / 2])
+            resize([board_icon_h * icon_aspect, board_icon_h]) import(icon_file);
     else if (board_header == "logo")
         logo2d(board_logo_h);
 }

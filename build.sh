@@ -21,12 +21,12 @@ mkdir -p stl/common/embedded-magnets stl/10x10/embedded-magnets stl/5x5/embedded
 
 # Every board that carries the header (10x10 left half, 5x5 board) comes in
 # 2 number options x 3 header options:
-#   NAME[_no_numbers][_text|_no_logo].stl
+#   NAME[_no_numbers][_icon|_no_logo].stl
 export_header_boards() { # <preset> <part> <folder> <base name> [extra -D options]
   for nums in yes no; do
     if [ "$nums" = yes ]; then n_sfx=""; n_opt=""; else n_sfx="_no_numbers"; n_opt="$PLAIN"; fi
     export_part "$1" "$2" "$3/$4${n_sfx}.stl"         "$5 $n_opt"
-    export_part "$1" "$2" "$3/$4${n_sfx}_text.stl"    "$5 $n_opt -D board_header=\"text\""
+    export_part "$1" "$2" "$3/$4${n_sfx}_icon.stl"    "$5 $n_opt -D board_header=\"icon\""
     export_part "$1" "$2" "$3/$4${n_sfx}_no_logo.stl" "$5 $n_opt -D board_header=\"none\""
   done
 }
@@ -84,6 +84,6 @@ render_piece logo_stand      "90,0,10,75,0,-10,180" "$GREY stand();"
 SIZE=1400,500
 HEADER='color("#333") board_left($logo=false); if (board_header != "none") color("WhiteSmoke") board_logo3d(); if (col_numbers) color("WhiteSmoke") col_numbers3d();'
 render_piece header_logo     "55,226,7,0,0,0,110" "$HEADER" "--projection=o"
-render_piece header_text     "55,226,7,0,0,0,110" "$HEADER" "--projection=o -D board_header=\"text\""
+render_piece header_icon     "55,226,7,0,0,0,110" "$HEADER" "--projection=o -D board_header=\"icon\""
 render_piece header_none     "55,226,7,0,0,0,110" "$HEADER" "--projection=o -D board_header=\"none\""
 echo "Done."
