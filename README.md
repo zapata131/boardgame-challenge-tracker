@@ -78,7 +78,7 @@ The following images show the three header options on the top border:
 <table>
 <tr>
 <td><img src="renders/pieces/header_logo.png" width="280" alt="Top-left border of the board with the raised La Matatena logo, 11 mm tall, and the numbers 1 and 2."><br>Logo</td>
-<td><img src="renders/pieces/header_icon.png" width="280" alt="Top-left border of the board with only the raised matatena jack symbol, 12 mm tall, and the numbers 1 and 2."><br>Matatena only</td>
+<td><img src="renders/pieces/header_icon.png" width="280" alt="Top-left border of the board with only the raised matatena jack symbol, 12 mm tall, flush with the left edge of the name labels, and the numbers 1 and 2."><br>Matatena only</td>
 <td><img src="renders/pieces/header_none.png" width="280" alt="Top-left border of the board with no header, and the numbers 1 and 2."><br>No header</td>
 </tr>
 </table>
@@ -564,6 +564,7 @@ values in the **Customizer** panel. For example, a 7x7 board uses `rows = 7` and
 | Board header | `board_header`: `logo`, `icon` (the matatena only), `text`, or `none` |
 | Board logo size | `board_logo_h` (default 11 mm). The width follows from `logo_aspect`. |
 | Board matatena size | `board_icon_h` (default 12 mm) |
+| Board matatena position | `icon_align`: `left` (default, flush with the left edge of the name labels) or `center` (centered over them) |
 | Board text, its width, and its font | `board_text` (default `LA MATATENA`), `board_text_w` (default 68 mm), `board_text_font`. Used only when `board_header` is `text`. The height follows from the text and the width. |
 | Board logo position | `board_logo_pos`: `labels` (above the name column) or `right` (above the last columns). The `right` position overlaps the column numbers, so also set `col_numbers = false`. |
 | Stand logo on or off, and its size | `stand_logo`, `stand_logo_h` |
@@ -603,7 +604,7 @@ The following table lists the key dimensions of the design:
 | 10x10 seam | Between columns 4 and 5. Two puzzle knobs in the top and bottom borders (7 mm head, 4 mm neck, 0.15 mm clearance). The halves join from above, like jigsaw pieces, and are glued face up. |
 | Stand | 7.6 mm slot, 12° lean, front lip covers the bottom 10 mm of the board. 180 mm long for the 10x10 and 140 mm long for the 5x5. |
 | Board logo | 11 mm tall and 71 mm wide, raised 0.6 mm, centered in the top border above the name column |
-| Board matatena | The jack symbol from the logo, 12 mm tall and 12 mm wide, raised 0.6 mm, in the same position as the logo |
+| Board matatena | The jack symbol from the logo, 12 mm tall and 12 mm wide, raised 0.6 mm, in the top border, flush with the left edge of the name labels |
 | Column numbers | Liberation Sans Bold, about 5 mm tall, raised 0.6 mm, centered above each column in the top border |
 | Stand logo | 7 mm tall and 45 mm wide, engraved 0.6 mm deep, centered on the front face |
 

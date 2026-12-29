@@ -83,6 +83,7 @@ icon_aspect      = 1.010;  // width / height of the matatena (jack) icon
 board_header     = "logo";   // [logo, icon, text, none]
 board_logo_h     = 11;       // logo height on the board (the border is 14 mm)
 board_icon_h     = 12;       // icon height on the board
+icon_align       = "left";   // [left: flush with the left edge of the name labels, center: centred over them]
 board_text       = "LA MATATENA";
 board_text_w     = 68;       // text width; the height follows from the text
 board_text_font  = "Liberation Sans:style=Bold";  // bundled with OpenSCAD
@@ -115,7 +116,8 @@ board_header_w = board_header == "text" ? board_text_w
                : board_header == "icon" ? board_icon_h * icon_aspect
                : board_logo_h * logo_aspect;
 logo_cx = board_logo_pos == "right" ? board_w - margin_side - board_header_w / 2
-                                    : margin_side + label_w / 2;
+        : board_header == "icon" && icon_align == "left" ? margin_side + board_header_w / 2
+        : margin_side + label_w / 2;
 logo_cy = board_h - margin_tb / 2;
 if (board_header != "none" && col_numbers && board_logo_pos == "right")
     echo("WARNING: board_logo_pos = \"right\" overlaps the column numbers; set col_numbers = false.");
